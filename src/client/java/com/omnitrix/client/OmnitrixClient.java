@@ -35,25 +35,23 @@ public class OmnitrixClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             if (mc.player == null || mc.level == null) return;
 
-            if (mc.screen() == null) {
-                boolean gDown = InputConstants.isKeyDown(InputConstants.KEY_G);
-                boolean mDown = InputConstants.isKeyDown(InputConstants.KEY_M);
-                boolean rDown = InputConstants.isKeyDown(InputConstants.KEY_R);
+            boolean gDown = InputConstants.isKeyDown(InputConstants.KEY_G);
+            boolean mDown = InputConstants.isKeyDown(InputConstants.KEY_M);
+            boolean rDown = InputConstants.isKeyDown(InputConstants.KEY_R);
 
-                if (gDown && !gWasPressed) {
-                    mc.setScreenAndShow(new OmnitrixScreen(!clientTutorialSeen));
-                }
-                if (mDown && !mWasPressed) {
-                    ClientPlayNetworking.send(new OmnitrixMod.ActionPayload(1, -1));
-                }
-                if (rDown && !rWasPressed) {
-                    ClientPlayNetworking.send(new OmnitrixMod.ActionPayload(2, -1));
-                }
-
-                gWasPressed = gDown;
-                mWasPressed = mDown;
-                rWasPressed = rDown;
+            if (gDown && !gWasPressed) {
+                mc.setScreenAndShow(new OmnitrixScreen(!clientTutorialSeen));
             }
+            if (mDown && !mWasPressed) {
+                ClientPlayNetworking.send(new OmnitrixMod.ActionPayload(1, -1));
+            }
+            if (rDown && !rWasPressed) {
+                ClientPlayNetworking.send(new OmnitrixMod.ActionPayload(2, -1));
+            }
+
+            gWasPressed = gDown;
+            mWasPressed = mDown;
+            rWasPressed = rDown;
 
             if (clientCurrentAlien >= 0 && AlienData.ALIENS[clientCurrentAlien].lowGravity()) {
                 if (mc.player.onGround()) {
