@@ -3,7 +3,7 @@
   "id": "omnitrix",
   "version": "1.0.0",
   "name": "Omnitrix 40 Aliens Arsenal",
-  "description": "Ben 10 Omnitrix mod for Fabric 26.3 with 40 aliens, wrist model, custom GUI, swords, and shields.",
+  "description": "Ben 10 Omnitrix mod for Fabric 26.3 with 40 3D aliens, English hologram UI, custom swords & shields.",
   "authors": ["Omar"],
   "contact": {},
   "license": "CC0-1.0",
@@ -12,6 +12,12 @@
     "main": ["com.omnitrix.OmnitrixMod"],
     "client": ["com.omnitrix.client.OmnitrixClient"]
   },
+  "mixins": [
+    {
+      "config": "template-mod.client.mixins.json",
+      "environment": "client"
+    }
+  ],
   "depends": {
     "fabricloader": ">=0.20.1",
     "minecraft": "~26.3",
