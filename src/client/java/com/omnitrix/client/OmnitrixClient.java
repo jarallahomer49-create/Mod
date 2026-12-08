@@ -7,7 +7,7 @@ import com.omnitrix.AlienData;
 import com.omnitrix.OmnitrixMod;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.minecraft.client.KeyMapping;
@@ -25,7 +25,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
-import org.lwjgl.glfw.GLFW;
 
 public class OmnitrixClient implements ClientModInitializer {
     public static int clientCurrentAlien = -1;
@@ -43,14 +42,14 @@ public class OmnitrixClient implements ClientModInitializer {
     public void onInitializeClient() {
         KeyMapping.Category omniCategory = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(OmnitrixMod.MOD_ID, "controls"));
 
-        keyOpenGui = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-            "key.omnitrix.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G, omniCategory
+        keyOpenGui = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+            "key.omnitrix.open", InputConstants.Type.KEYSYM, InputConstants.KEY_G, omniCategory
         ));
-        keyRevert = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-            "key.omnitrix.revert", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_M, omniCategory
+        keyRevert = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+            "key.omnitrix.revert", InputConstants.Type.KEYSYM, InputConstants.KEY_M, omniCategory
         ));
-        keyAttack = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-            "key.omnitrix.attack", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, omniCategory
+        keyAttack = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+            "key.omnitrix.attack", InputConstants.Type.KEYSYM, InputConstants.KEY_R, omniCategory
         ));
 
         ClientPlayNetworking.registerGlobalReceiver(OmnitrixMod.SyncPayload.TYPE, (payload, context) -> {
