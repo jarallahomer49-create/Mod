@@ -3,7 +3,7 @@ package com.omnitrix.client;
 import com.omnitrix.AlienData;
 import com.omnitrix.OmnitrixMod;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -73,30 +73,30 @@ public class OmnitrixScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         g.fill(0, 0, this.width, this.height, 0x88000000);
         int cx = this.width / 2;
         int cy = this.height / 2;
 
         if (showTutorial) {
             g.fill(cx - 165, cy - 85, cx + 165, cy + 95, 0xDD051A0A);
-            g.renderOutline(cx - 165, cy - 85, 330, 180, 0xFF00FF44);
-            g.drawCenteredString(this.font, "§a§l=== OMNITRIX SYSTEM GUIDE ===", cx, cy - 72, 0x00FF44);
-            g.drawString(this.font, "§f- Key [G]: §aOpen 40-Alien Hologram Wheel", cx - 150, cy - 48, 0xFFFFFF);
-            g.drawString(this.font, "§f- Key [M]: §eRevert back to Human Form", cx - 150, cy - 32, 0xFFFFFF);
-            g.drawString(this.font, "§f- Key [R]: §bFire Alien Element Power (No Weapon Needed)", cx - 150, cy - 16, 0xFFFFFF);
-            g.drawString(this.font, "§f- Spacebar (2x): §dCreative Flight (Flying Aliens)", cx - 150, cy, 0xFFFFFF);
-            g.drawString(this.font, "§f- Gravattack: §6Jump repeatedly in mid-air!", cx - 150, cy + 16, 0xFFFFFF);
-            g.drawString(this.font, "§f- Quests: §7Click locked aliens with items to unlock Sword & Shield", cx - 150, cy + 32, 0xFFFFFF);
-            super.render(g, mouseX, mouseY, partialTick);
+            g.outline(cx - 165, cy - 85, 330, 180, 0xFF00FF44);
+            g.centeredText(this.font, "§a§l=== OMNITRIX SYSTEM GUIDE ===", cx, cy - 72, 0x00FF44);
+            g.text(this.font, "§f- Key [G]: §aOpen 40-Alien Hologram Wheel", cx - 150, cy - 48, 0xFFFFFF);
+            g.text(this.font, "§f- Key [M]: §eRevert back to Human Form", cx - 150, cy - 32, 0xFFFFFF);
+            g.text(this.font, "§f- Key [R]: §bFire Alien Element Power (No Weapon Needed)", cx - 150, cy - 16, 0xFFFFFF);
+            g.text(this.font, "§f- Spacebar (2x): §dCreative Flight (Flying Aliens)", cx - 150, cy, 0xFFFFFF);
+            g.text(this.font, "§f- Gravattack: §6Jump repeatedly in mid-air!", cx - 150, cy + 16, 0xFFFFFF);
+            g.text(this.font, "§f- Quests: §7Click locked aliens with items to unlock Sword & Shield", cx - 150, cy + 32, 0xFFFFFF);
+            super.extractRenderState(g, mouseX, mouseY, partialTick);
             return;
         }
 
         g.fill(cx - 160, cy - 115, cx + 160, cy + 120, 0x88001505);
-        g.renderOutline(cx - 160, cy - 115, 320, 235, 0xFF00FF44);
-        g.drawCenteredString(this.font, "§a§lOMNITRIX HOLOGRAM WHEEL - PAGE " + (page + 1) + "/4", cx, cy - 105, 0x00FF44);
+        g.outline(cx - 160, cy - 115, 320, 235, 0xFF00FF44);
+        g.centeredText(this.font, "§a§lOMNITRIX HOLOGRAM WHEEL - PAGE " + (page + 1) + "/4", cx, cy - 105, 0x00FF44);
 
-        super.render(g, mouseX, mouseY, partialTick);
+        super.extractRenderState(g, mouseX, mouseY, partialTick);
 
         int startIdx = page * 10;
         int radius = 78;
