@@ -53,7 +53,7 @@ public class OmnitrixClient implements ClientModInitializer {
 
             if (!welcomeShown) {
                 welcomeShown = true;
-                mc.player.displayClientMessage(Component.literal("§a§l[OMNITRIX] §fاضغط حرف §e[G] §fأو §e[O] §fلفتح ساعة الفضائيين والتعليمات!"), false);
+                mc.player.displayClientMessage(Component.literal("§a§l[OMNITRIX] §fPress [G] or [O] for Aliens & Guide!"), false);
             }
 
             boolean gDown = InputConstants.isKeyDown(InputConstants.KEY_G) || InputConstants.isKeyDown(InputConstants.KEY_O);
@@ -185,7 +185,6 @@ public class OmnitrixClient implements ClientModInitializer {
                 poseStack.popPose();
             });
         }
-
 private void box(VertexConsumer vc, Matrix4f m, int light, float x, float y, float z, float w, float h, float d, float r, float g, float b) {
 float x2 = x + w, y2 = y + h, z2 = z + d;
 quad(vc, m, light, x, y, z2, x2, y, z2, x2, y2, z2, x, y2, z2, r, g, b);
