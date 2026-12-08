@@ -26,7 +26,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
@@ -36,6 +35,7 @@ import net.minecraft.world.entity.projectile.hurtingprojectile.SmallFireball;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.DyedItemColor;
@@ -53,7 +53,6 @@ public class OmnitrixMod implements ModInitializer {
     public static final String MOD_ID = "omnitrix";
     public static Item ALIEN_SWORD;
     public static Item ALIEN_SHIELD;
-
     public static final Map<UUID, PlayerOmniData> PLAYER_DATA = new HashMap<>();
 
     public static class PlayerOmniData {
@@ -278,7 +277,7 @@ damageInLine(level, player, look, 14.0, 6.0f * powerScale, true);
 }
 case "LIGHTNING" -> {
 Vec3 target = eye.add(look.scale(10.0));
-LightningBolt bolt = new LightningBolt(EntityType.LIGHTNING_BOLT, level);
+LightningBolt bolt = new LightningBolt(EntityType.LIGHTNING, level);
 bolt.setPos(target.x, target.y, target.z);
 level.addFreshEntity(bolt);
 }
