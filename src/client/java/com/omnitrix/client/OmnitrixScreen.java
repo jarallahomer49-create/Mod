@@ -7,13 +7,13 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class OmnitrixScreen extends Screen {
-    private int page = 0; // 4 pages x 10 aliens = 40 aliens
+    private int page = 0;
     private boolean showTutorial;
 
     public OmnitrixScreen(boolean showTutorial) {
@@ -37,7 +37,6 @@ public class OmnitrixScreen extends Screen {
             return;
         }
 
-        // Page Navigation Buttons
         this.addRenderableWidget(Button.builder(Component.literal("< Prev"), btn -> {
             page = (page + 3) % 4;
             this.init();
@@ -53,7 +52,6 @@ public class OmnitrixScreen extends Screen {
             this.init();
         }).bounds(cx + 80, cy + 95, 60, 20).build());
 
-        // 10 Aliens arranged in a Hologram Wheel around the center
         int startIdx = page * 10;
         int radius = 78;
         for (int i = 0; i < 10; i++) {
@@ -76,7 +74,7 @@ public class OmnitrixScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(g, mouseX, mouseY, partialTick);
+        g.fill(0, 0, this.width, this.height, 0x88000000);
         int cx = this.width / 2;
         int cy = this.height / 2;
 
@@ -94,14 +92,12 @@ public class OmnitrixScreen extends Screen {
             return;
         }
 
-        // Hologram Green Ring Effect
         g.fill(cx - 160, cy - 115, cx + 160, cy + 120, 0x88001505);
         g.renderOutline(cx - 160, cy - 115, 320, 235, 0xFF00FF44);
         g.drawCenteredString(this.font, "§a§lOMNITRIX HOLOGRAM WHEEL - PAGE " + (page + 1) + "/4", cx, cy - 105, 0x00FF44);
 
         super.render(g, mouseX, mouseY, partialTick);
 
-        // Hover Tooltip showing Quest Cost, Size & Powers
         int startIdx = page * 10;
         int radius = 78;
         for (int i = 0; i < 10; i++) {
@@ -120,10 +116,11 @@ public class OmnitrixScreen extends Screen {
                 if (unlocked) {
                     tip.add(Component.literal("§aUnlocked! Click to Transform"));
                 } else {
-                    tip.add(Component.literal("§cLocked Quest Cost: §f" + alien.questCount() + "x " + alien.questItem().getName().getString()));
+                    String itemName = new ItemStack(alien.questItem()).getHoverName().getString();
+                    tip.add(Component.literal("§cLocked Quest Cost: §f" + alien.questCount() + "x " + itemName));
                     tip.add(Component.literal("§7Click to spend items & get Custom Sword + Shield!"));
                 }
-                g.renderComponentTooltip(this.font, tip, mouseX, mouseY);
+                g.setComponentTooltipForNextFrame(this.font, tip, mouseX, mouseY);
             }
         }
     }
