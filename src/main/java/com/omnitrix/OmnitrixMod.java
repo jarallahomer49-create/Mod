@@ -269,7 +269,7 @@ level.addFreshEntity(fb);
 level.playSound(null, player.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 1.0f, 1.0f);
 }
 case "ICE", "WATER" -> {
-Snowball proj = new Snowball(level, player, new ItemStack(net.minecraft.world.item.Items.SNOWBALL));
+Snowball proj = new Snowball(level, player, new ItemStack(Items.SNOWBALL));
 proj.setPos(eye.x, eye.y, eye.z);
 proj.shoot(look.x, look.y, look.z, 2.2f, 0.5f);
 level.addFreshEntity(proj);
