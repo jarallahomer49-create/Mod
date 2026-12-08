@@ -52,7 +52,8 @@ public class OmnitrixClient implements ClientModInitializer {
 
             // Open Tutorial Guide automatically 1 second after entering the world
             joinTicks++;
-            if (joinTicks == 20 && !clientTutorialSeen && mc.screen == null) {
+         if (joinTicks == 20 && !clientTutorialSeen) {
+
                 mc.setScreenAndShow(new OmnitrixScreen(true));
             }
 
