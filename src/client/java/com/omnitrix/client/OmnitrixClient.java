@@ -53,7 +53,8 @@ public class OmnitrixClient implements ClientModInitializer {
 
             if (!welcomeShown) {
                 welcomeShown = true;
-                mc.player.displayClientMessage(Component.literal("§a§l[OMNITRIX] §fPress [G] or [O] for Aliens & Guide!"), false);
+            mc.gui.getChat().addMessage(Component.literal("§a§l[OMNITRIX] §fPress [G] or [O] for Aliens & Guide!"));
+
             }
 
             boolean gDown = InputConstants.isKeyDown(InputConstants.KEY_G) || InputConstants.isKeyDown(InputConstants.KEY_O);
