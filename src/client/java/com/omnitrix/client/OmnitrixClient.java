@@ -1,16 +1,13 @@
 package com.omnitrix.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.platform.Window;
 import com.omnitrix.AlienData;
 import com.omnitrix.OmnitrixMod;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 
 public class OmnitrixClient implements ClientModInitializer {
@@ -19,26 +16,14 @@ public class OmnitrixClient implements ClientModInitializer {
     public static int clientBonusHearts = 0;
     public static boolean clientTutorialSeen = false;
 
-    private static KeyMapping keyOpenGui;
-    private static KeyMapping keyRevert;
-    private static KeyMapping keyAttack;
+    private static boolean gWasPressed = false;
+    private static boolean mWasPressed = false;
+    private static boolean rWasPressed = false;
     private static boolean jumpWasPressed = false;
     private static int airJumpsRemaining = 6;
 
     @Override
     public void onInitializeClient() {
-        KeyMapping.Category omniCategory = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(OmnitrixMod.MOD_ID, "controls"));
-
-        keyOpenGui = KeyBindingHelper.registerKeyMapping(new KeyMapping(
-            "key.omnitrix.open", InputConstants.KEY_G, omniCategory
-        ));
-        keyRevert = KeyBindingHelper.registerKeyMapping(new KeyMapping(
-            "key.omnitrix.revert", InputConstants.KEY_M, omniCategory
-        ));
-        keyAttack = KeyBindingHelper.registerKeyMapping(new KeyMapping(
-            "key.omnitrix.attack", InputConstants.KEY_R, omniCategory
-        ));
-
         ClientPlayNetworking.registerGlobalReceiver(OmnitrixMod.SyncPayload.TYPE, (payload, context) -> {
             context.client().execute(() -> {
                 clientCurrentAlien = payload.currentAlien();
@@ -51,14 +36,25 @@ public class OmnitrixClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             if (mc.player == null || mc.level == null) return;
 
-            while (keyOpenGui.consumeClick()) {
-                mc.setScreenAndShow(new OmnitrixScreen(!clientTutorialSeen));
-            }
-            while (keyRevert.consumeClick()) {
-                ClientPlayNetworking.send(new OmnitrixMod.ActionPayload(1, -1));
-            }
-            while (keyAttack.consumeClick()) {
-                ClientPlayNetworking.send(new OmnitrixMod.ActionPayload(2, -1));
+            if (mc.screen == null) {
+                Window window = mc.getWindow();
+                boolean gDown = InputConstants.isKeyDown(window, InputConstants.KEY_G);
+                boolean mDown = InputConstants.isKeyDown(window, InputConstants.KEY_M);
+                boolean rDown = InputConstants.isKeyDown(window, InputConstants.KEY_R);
+
+                if (gDown && !gWasPressed) {
+                    mc.setScreenAndShow(new OmnitrixScreen(!clientTutorialSeen));
+                }
+                if (mDown && !mWasPressed) {
+                    ClientPlayNetworking.send(new OmnitrixMod.ActionPayload(1, -1));
+                }
+                if (rDown && !rWasPressed) {
+                    ClientPlayNetworking.send(new OmnitrixMod.ActionPayload(2, -1));
+                }
+
+                gWasPressed = gDown;
+                mWasPressed = mDown;
+                rWasPressed = rDown;
             }
 
             // Low-Gravity Space Air-Jumping for Gravattack & Alien X
@@ -91,13 +87,11 @@ public class OmnitrixClient implements ClientModInitializer {
                 AlienData.Alien alien = AlienData.ALIENS[clientCurrentAlien];
                 double r = alien.scale() * 0.42;
                 double h = alien.scale() * 1.8;
-                // Omnitrix Green Chest Core Badge
                 double frontRad = Math.toRadians(mc.player.getYRot() + 90.0);
                 double chestX = mc.player.getX() + Math.cos(frontRad) * (r * 0.85);
                 double chestZ = mc.player.getZ() + Math.sin(frontRad) * (r * 0.85);
                 mc.level.addParticle(new DustParticleOptions(0x00FF44, 1.3f), chestX, mc.player.getY() + h * 0.65, chestZ, 0, 0, 0);
 
-                // Alien Colored 3D Body Shell Particles
                 for (int i = 0; i < 4; i++) {
                     double ox = (mc.player.getRandom().nextDouble() - 0.5) * r * 2;
                     double oy = mc.player.getRandom().nextDouble() * h;
