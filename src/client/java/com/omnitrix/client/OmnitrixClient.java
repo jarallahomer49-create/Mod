@@ -1,7 +1,6 @@
 package com.omnitrix.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.platform.Window;
 import com.omnitrix.AlienData;
 import com.omnitrix.OmnitrixMod;
 import net.fabricmc.api.ClientModInitializer;
@@ -36,11 +35,10 @@ public class OmnitrixClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             if (mc.player == null || mc.level == null) return;
 
-            if (mc.screen == null) {
-                Window window = mc.getWindow();
-                boolean gDown = InputConstants.isKeyDown(window, InputConstants.KEY_G);
-                boolean mDown = InputConstants.isKeyDown(window, InputConstants.KEY_M);
-                boolean rDown = InputConstants.isKeyDown(window, InputConstants.KEY_R);
+            if (mc.screen() == null) {
+                boolean gDown = InputConstants.isKeyDown(InputConstants.KEY_G);
+                boolean mDown = InputConstants.isKeyDown(InputConstants.KEY_M);
+                boolean rDown = InputConstants.isKeyDown(InputConstants.KEY_R);
 
                 if (gDown && !gWasPressed) {
                     mc.setScreenAndShow(new OmnitrixScreen(!clientTutorialSeen));
@@ -57,7 +55,6 @@ public class OmnitrixClient implements ClientModInitializer {
                 rWasPressed = rDown;
             }
 
-            // Low-Gravity Space Air-Jumping for Gravattack & Alien X
             if (clientCurrentAlien >= 0 && AlienData.ALIENS[clientCurrentAlien].lowGravity()) {
                 if (mc.player.onGround()) {
                     airJumpsRemaining = 6;
@@ -72,7 +69,6 @@ public class OmnitrixClient implements ClientModInitializer {
                 }
             }
 
-            // 3D Wrist Omnitrix Core Ring on Left Wrist
             if (mc.player.tickCount % 3 == 0) {
                 double yawRad = Math.toRadians(mc.player.getYRot() + 90.0);
                 double wristX = mc.player.getX() + Math.cos(yawRad) * 0.38;
@@ -82,7 +78,6 @@ public class OmnitrixClient implements ClientModInitializer {
                 mc.level.addParticle(new DustParticleOptions(0x111111, 0.95f), wristX, wristY - 0.04, wristZ, 0, 0, 0);
             }
 
-            // 3D Elemental Exoskeleton & Chest Badge Aura on Giant Transformed Alien
             if (clientCurrentAlien >= 0 && mc.player.tickCount % 2 == 0) {
                 AlienData.Alien alien = AlienData.ALIENS[clientCurrentAlien];
                 double r = alien.scale() * 0.42;
