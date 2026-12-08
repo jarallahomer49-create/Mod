@@ -37,7 +37,6 @@ import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
-import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.Level;
@@ -90,7 +89,7 @@ public class OmnitrixMod implements ModInitializer {
     public void onInitialize() {
         ResourceKey<Item> swordKey = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "alien_sword"));
         ALIEN_SWORD = Registry.register(BuiltInRegistries.ITEM, swordKey,
-            new SwordItem(ToolMaterial.NETHERITE, 6.0f, -2.4f, new Item.Properties().setId(swordKey)));
+            new Item(new Item.Properties().sword(ToolMaterial.NETHERITE, 6.0f, -2.4f).setId(swordKey)));
 
         ResourceKey<Item> shieldKey = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "alien_shield"));
         ALIEN_SHIELD = Registry.register(BuiltInRegistries.ITEM, shieldKey,
@@ -149,7 +148,8 @@ public class OmnitrixMod implements ModInitializer {
         if (!isUnlocked) {
             int count = player.getInventory().countItem(alien.questItem());
             if (count < alien.questCount()) {
-                player.sendSystemMessage(Component.literal("§cNeed " + alien.questCount() + "x " + alien.questItem().getName().getString() + " to unlock " + alien.name() + "!"));
+                String itemName = new ItemStack(alien.questItem()).getHoverName().getString();
+                player.sendSystemMessage(Component.literal("§cNeed " + alien.questCount() + "x " + itemName + " to unlock " + alien.name() + "!"));
                 return;
             }
             int remaining = alien.questCount();
@@ -278,11 +278,9 @@ damageInLine(level, player, look, 14.0, 6.0f * powerScale, true);
 }
 case "LIGHTNING" -> {
 Vec3 target = eye.add(look.scale(10.0));
-LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
-if (bolt != null) {
+LightningBolt bolt = new LightningBolt(EntityType.LIGHTNING_BOLT, level);
 bolt.setPos(target.x, target.y, target.z);
 level.addFreshEntity(bolt);
-}
 }
 case "GRAVITY" -> {
 AABB box = player.getBoundingBox().inflate(10.0);
