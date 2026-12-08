@@ -26,6 +26,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
@@ -277,9 +278,11 @@ damageInLine(level, player, look, 14.0, 6.0f * powerScale, true);
 }
 case "LIGHTNING" -> {
 Vec3 target = eye.add(look.scale(10.0));
-LightningBolt bolt = new LightningBolt(EntityType.LIGHTNING, level);
+LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
+if (bolt != null) {
 bolt.setPos(target.x, target.y, target.z);
 level.addFreshEntity(bolt);
+}
 }
 case "GRAVITY" -> {
 AABB box = player.getBoundingBox().inflate(10.0);
