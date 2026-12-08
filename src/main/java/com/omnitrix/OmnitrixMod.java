@@ -278,7 +278,8 @@ damageInLine(level, player, look, 14.0, 6.0f * powerScale, true);
 }
 case "LIGHTNING" -> {
 Vec3 target = eye.add(look.scale(10.0));
-LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
+var boltType = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("lightning_bolt"));
+var bolt = boltType != null ? boltType.create(level, EntitySpawnReason.TRIGGERED) : null;
 if (bolt != null) {
 bolt.setPos(target.x, target.y, target.z);
 level.addFreshEntity(bolt);
