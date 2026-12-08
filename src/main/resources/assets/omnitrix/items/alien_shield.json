@@ -1,0 +1,26 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:using_item",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "omnitrix:item/alien_shield_model",
+      "tints": [
+        {
+          "type": "minecraft:dye",
+          "default": 65348
+        }
+      ]
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "omnitrix:item/alien_shield_blocking",
+      "tints": [
+        {
+          "type": "minecraft:dye",
+          "default": 65348
+        }
+      ]
+    }
+  }
+}
