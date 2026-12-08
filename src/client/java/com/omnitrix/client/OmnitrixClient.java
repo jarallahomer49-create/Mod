@@ -53,7 +53,7 @@ public class OmnitrixClient implements ClientModInitializer {
 
             if (!welcomeShown) {
                 welcomeShown = true;
-            mc.gui.getChat().addMessage(Component.literal("§a§l[OMNITRIX] §fPress [G] or [O] for Aliens & Guide!"));
+     if (!clientTutorialSeen) mc.setScreenAndShow(new OmnitrixScreen(true));
 
             }
 
