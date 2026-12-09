@@ -1,8 +1,8 @@
 {
-  "item.omnitrix.alien_sword": "Alien Sword",
-  "item.omnitrix.alien_shield": "Alien Shield",
-  "key.category.omnitrix.controls": "Omnitrix",
-  "key.omnitrix.open_selector": "Open alien selector",
-  "key.omnitrix.revert": "Revert transformation",
-  "key.omnitrix.use_power": "Use alien power"
+  "item.omnitrix.alien_sword": "Adaptive Blade",
+  "item.omnitrix.alien_shield": "Morph Core Aegis",
+  "key.category.omnitrix.controls": "Creature Shift",
+  "key.omnitrix.open_selector": "Open creature archive",
+  "key.omnitrix.revert": "Revert to base form",
+  "key.omnitrix.use_power": "Use creature ability"
 }

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "omnitrix",
   "version": "1.0.0",
-  "name": "Omnitrix 40 Aliens Arsenal",
-  "description": "Transform into 40 aliens, unlock them through item quests, and use their abilities in an English-language Omnitrix interface.",
+  "name": "Creature Shift: 40 Original Forms",
+  "description": "Transform into forty original creatures, unlock them through item quests, and use their abilities.",
   "authors": ["Omar"],
   "contact": {},
   "license": "CC0-1.0",
@@ -22,6 +22,7 @@
     "fabricloader": ">=0.20.1",
     "minecraft": "~26.3",
     "java": ">=25",
-    "fabric-api": "*"
+    "fabric-api": "*",
+    "geckolib": ">=5.5.7"
   }
 }

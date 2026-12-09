@@ -146,7 +146,7 @@ public class OmnitrixClient implements ClientModInitializer {
                 PoseStack poseStack, SubmitNodeCollector collector, int packedLight, PlayerModel model) {
             submitPart(poseStack, collector, packedLight, model.leftArm, (vc, matrix, light) -> {
                 box(vc, matrix, light, -0.09f, 0.40f, -0.15f, 0.30f, 0.14f, 0.30f, 0.08f, 0.08f, 0.08f);
-                box(vc, matrix, light, 0.15f, 0.42f, -0.08f, 0.08f, 0.11f, 0.16f, 0.0f, 1.0f, 0.25f);
+                box(vc, matrix, light, 0.15f, 0.42f, -0.08f, 0.08f, 0.11f, 0.16f, 0.95f, 0.72f, 0.32f);
             });
         }
 

@@ -1,10 +1,10 @@
 package com.omnitrix.client.mixin;
 
 import com.omnitrix.client.OmnitrixClient;
+import com.omnitrix.client.AlienGeoRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
@@ -18,12 +18,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class AvatarRendererMixin {
     @SuppressWarnings("unchecked")
     @Inject(method = "<init>", at = @At("TAIL"))
-    private void omnitrix$addAlienLayer(EntityRendererProvider.Context context, boolean slim, CallbackInfo callback) {
-        LivingEntityRendererAccessor<AvatarRenderState, PlayerModel> renderer =
-            (LivingEntityRendererAccessor<AvatarRenderState, PlayerModel>) (Object) this;
-        RenderLayerParent<AvatarRenderState, PlayerModel> parent =
-            (RenderLayerParent<AvatarRenderState, PlayerModel>) (Object) this;
-        renderer.omnitrix$addLayer(new OmnitrixClient.Alien3DModelLayer(parent));
+    private void omnitrix$initializeCreatureRenderer(EntityRendererProvider.Context context, boolean slim, CallbackInfo callback) {
+        AlienGeoRenderer.initialize(context);
     }
 
     @SuppressWarnings("unchecked")

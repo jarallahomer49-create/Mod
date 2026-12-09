@@ -17,7 +17,7 @@ public class OmnitrixScreen extends Screen {
     private boolean showTutorial;
 
     public OmnitrixScreen(boolean showTutorial) {
-        super(Component.literal("Omnitrix • Alien Selector"));
+        super(Component.literal("Creature Shift • Form Archive"));
         this.showTutorial = showTutorial;
     }
 
@@ -89,13 +89,13 @@ public class OmnitrixScreen extends Screen {
         if (showTutorial) {
             g.fill(cx - 180, cy - 95, cx + 180, cy + 105, 0xEE041808);
             g.outline(cx - 180, cy - 95, 360, 200, 0xFF00FF44);
-            g.centeredText(this.font, "OMNITRIX FIELD GUIDE", cx, cy - 82, 0xFF55FF55);
-            g.text(this.font, "Open the 40-alien selector (" + OmnitrixClient.openSelectorKey.getTranslatedKeyMessage().getString() + ")", cx - 165, cy - 58, 0xFFFFFFFF);
-            g.text(this.font, "Revert to human form (" + OmnitrixClient.revertKey.getTranslatedKeyMessage().getString() + ")", cx - 165, cy - 40, 0xFFFFFFFF);
-            g.text(this.font, "Use your alien's power (" + OmnitrixClient.usePowerKey.getTranslatedKeyMessage().getString() + ")", cx - 165, cy - 22, 0xFFFFFFFF);
-            g.text(this.font, "Flying aliens  Double-tap Jump to fly", cx - 165, cy - 4, 0xFFFFFFFF);
-            g.text(this.font, "Gravattack and Alien X  Gain extra mid-air jumps", cx - 165, cy + 14, 0xFFFFFFFF);
-            g.text(this.font, "Unlocks  Bring the listed items; each alien unlocks once", cx - 165, cy + 32, 0xFFFFFFFF);
+            g.centeredText(this.font, "CREATURE FIELD GUIDE", cx, cy - 82, 0xFF55FF55);
+            g.text(this.font, "Open the 40-form archive (" + OmnitrixClient.openSelectorKey.getTranslatedKeyMessage().getString() + ")", cx - 165, cy - 58, 0xFFFFFFFF);
+            g.text(this.font, "Revert to base form (" + OmnitrixClient.revertKey.getTranslatedKeyMessage().getString() + ")", cx - 165, cy - 40, 0xFFFFFFFF);
+            g.text(this.font, "Use your form's ability (" + OmnitrixClient.usePowerKey.getTranslatedKeyMessage().getString() + ")", cx - 165, cy - 22, 0xFFFFFFFF);
+            g.text(this.font, "Flying forms  Double-tap Jump to fly", cx - 165, cy - 4, 0xFFFFFFFF);
+            g.text(this.font, "Gravemantle and Nullstar  Gain extra mid-air jumps", cx - 165, cy + 14, 0xFFFFFFFF);
+            g.text(this.font, "Unlocks  Bring the listed items; each form unlocks once", cx - 165, cy + 32, 0xFFFFFFFF);
             g.text(this.font, "Unlocks grant a sword, shield, and bonus health.", cx - 165, cy + 50, 0xFFAAFFAA);
             super.extractRenderState(g, mouseX, mouseY, partialTick);
             return;
@@ -103,7 +103,7 @@ public class OmnitrixScreen extends Screen {
 
         g.fill(cx - 175, cy - 118, cx + 175, cy + 122, 0xDD021205);
         g.outline(cx - 175, cy - 118, 350, 240, 0xFF00FF44);
-        g.centeredText(this.font, "OMNITRIX  •  ALIENS  " + (page + 1) + " / 5", cx, cy - 108, 0xFF55FF55);
+        g.centeredText(this.font, "CREATURE ARCHIVE  •  " + (page + 1) + " / 5", cx, cy - 108, 0xFF55FF55);
         if (OmnitrixClient.clientCurrentAlien >= 0) {
             g.centeredText(this.font, "Active: " + AlienData.ALIENS[OmnitrixClient.clientCurrentAlien].name(), cx, cy - 96, 0xFFFFFFFF);
         }
@@ -165,9 +165,9 @@ public class OmnitrixScreen extends Screen {
         // Shoulders & Chest Armor
         g.fill(x + 2, y + 22, x + 30, y + 32, darkCol);
         g.fill(x + 6, y + 22, x + 26, y + 32, mainCol);
-        // Omnitrix Dial on Chest
-        g.fill(x + 13, y + 24, x + 19, y + 30, 0xFF111111);
-        g.fill(x + 14, y + 25, x + 18, y + 29, 0xFF00FF44);
+        // Distinctive energy core
+        g.fill(x + 13, y + 24, x + 19, y + 30, 0xFF17131A);
+        g.fill(x + 14, y + 25, x + 18, y + 29, 0xFFFFD88A);
 
         // Head & Jaw
         g.fill(x + 6, y + 4, x + 26, y + 22, mainCol);
@@ -182,7 +182,7 @@ public class OmnitrixScreen extends Screen {
             g.fill(x + 4, y + 1, x + 8, y + 8, darkCol);
             g.fill(x + 24, y + 1, x + 28, y + 8, darkCol);
         } else if (alien.element().equals("SPEED")) {
-            g.fill(x + 5, y + 3, x + 27, y + 10, 0xFF111111); // XLR8 Visor
+            g.fill(x + 5, y + 3, x + 27, y + 10, 0xFF111111); // Creature accent
         }
 
         // Alien Eyes (4 eyes for Four Arms & Stinkfly, 2 sharp eyes for others)

@@ -4,7 +4,8 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "AvatarRendererMixin",
-    "LivingEntityRendererAccessor"
+    "LivingEntityRendererAccessor",
+    "LivingEntityRendererGeoMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,6 +1,6 @@
-# Omnitrix: 40 Aliens Arsenal
+# Creature Shift: 40 Original Forms
 
-A Fabric mod for Minecraft 26.3. Collect the required items to unlock aliens, transform, and use alien abilities. Player unlocks and tutorial progress are saved per world.
+A Fabric mod for Minecraft 26.3 featuring forty original creature forms. Collect the required items to unlock forms, transform, and use creature abilities. Player unlocks and tutorial progress are saved per world.
 
 ## Requirements
 
@@ -13,12 +13,12 @@ A Fabric mod for Minecraft 26.3. Collect the required items to unlock aliens, tr
 
 | Key | Action |
 | --- | --- |
-| G or O | Open the alien selector |
-| M | Revert to human form |
-| R | Use the active alien's power |
-| Double-tap Jump | Fly while transformed into a flying alien |
+| G or O | Open the creature archive |
+| M | Revert to base form |
+| R | Use the active form's ability |
+| Double-tap Jump | Fly while in a flying form |
 
-The Omnitrix keys can be remapped under **Options → Controls → Omnitrix**. Gravattack and Alien X can perform extra mid-air jumps. Use the selector's guide for unlock instructions.
+Controls can be remapped under **Options → Controls → Creature Shift**. Gravemantle and Nullstar can perform extra mid-air jumps. Use the archive's field guide for unlock instructions.
 
 ## Build
 
@@ -26,4 +26,6 @@ Run `./gradlew build` on macOS/Linux or `gradlew.bat build` on Windows. The mod 
 
 ## Notes
 
-The selector includes all 40 entries in `AlienData`. Transformation appearance state is synchronized to connected clients. Third-person alien overlays use color-coded base forms with a distinct procedural silhouette motif for each entry; these are original geometric interpretations, not lore-accurate or individually sculpted models. The first-person wrist device and available item models use simple procedural geometry and vanilla textures.
+The archive includes all 40 entries in `AlienData`. Transformation appearance state is synchronized to connected clients. GeckoLib loads each creature's model and texture from matching resource keys under `assets/omnitrix/geckolib/models/creatures` and `assets/omnitrix/textures/entity/creatures`. The resource pack includes forty individually profiled, original Blockbench-compatible models and shared locomotion animations.
+
+GeckoLib 5.5.7 is required for Minecraft 26.3 and is declared as a mod dependency.
