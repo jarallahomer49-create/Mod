@@ -26,4 +26,4 @@ Run `./gradlew build` on macOS/Linux or `gradlew.bat build` on Windows. The mod 
 
 ## Notes
 
-The selector includes all 40 entries in `AlienData`. Transformation appearance state is synchronized to connected clients. Third-person alien overlays and the first-person wrist device use procedural geometry, not individually authored, lore-accurate models. The available item models reuse vanilla textures.
+The selector includes all 40 entries in `AlienData`. Transformation appearance state is synchronized to connected clients. Third-person alien overlays use color-coded base forms with a distinct procedural silhouette motif for each entry; these are original geometric interpretations, not lore-accurate or individually sculpted models. The first-person wrist device and available item models use simple procedural geometry and vanilla textures.

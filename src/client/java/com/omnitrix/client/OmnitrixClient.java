@@ -201,6 +201,7 @@ public class OmnitrixClient implements ClientModInitializer {
                 if (alien.element().equals("SPEED") || alien.element().equals("BEAST") || alien.id() == 19) {
                     box(vc, matrix, light, -0.08f, 0.58f, bodyDepth / 2f, 0.16f, 0.16f, 0.72f, dr, dg, db);
                 }
+                drawAlienSignature(vc, matrix, light, alien, r, g, b, dr, dg, db);
             });
 
             submitPart(poseStack, collector, packedLight, model.leftArm,
@@ -211,6 +212,198 @@ public class OmnitrixClient implements ClientModInitializer {
                 (vc, matrix, light) -> box(vc, matrix, light, -0.16f, 0.0f, -0.16f, 0.32f, 0.80f, 0.32f, r, g, b));
             submitPart(poseStack, collector, packedLight, model.rightLeg,
                 (vc, matrix, light) -> box(vc, matrix, light, -0.16f, 0.0f, -0.16f, 0.32f, 0.80f, 0.32f, r, g, b));
+        }
+
+        private static void drawAlienSignature(VertexConsumer vc, Matrix4f m, int light, AlienData.Alien alien,
+                float r, float g, float b, float dr, float dg, float db) {
+            switch (alien.id()) {
+                case 0 -> {
+                    box(vc, m, light, -0.36f, 0.18f, -0.18f, 0.18f, 0.48f, 0.22f, 1.0f, 0.34f, 0.04f);
+                    box(vc, m, light, 0.18f, 0.18f, -0.18f, 0.18f, 0.48f, 0.22f, 1.0f, 0.34f, 0.04f);
+                }
+                case 1 -> {
+                    box(vc, m, light, -0.48f, 0.06f, 0.02f, 0.34f, 0.48f, 0.08f, 0.62f, 0.9f, 1.0f);
+                    box(vc, m, light, 0.14f, 0.06f, 0.02f, 0.34f, 0.48f, 0.08f, 0.62f, 0.9f, 1.0f);
+                }
+                case 2 -> {
+                    box(vc, m, light, -0.38f, 0.18f, -0.24f, 0.18f, 0.42f, 0.30f, dr, dg, db);
+                    box(vc, m, light, 0.20f, 0.18f, -0.24f, 0.18f, 0.42f, 0.30f, dr, dg, db);
+                    box(vc, m, light, -0.11f, 0.72f, -0.20f, 0.22f, 0.14f, 0.30f, r, g, b);
+                }
+                case 3 -> {
+                    box(vc, m, light, -0.40f, 0.12f, -0.24f, 0.22f, 0.50f, 0.30f, 0.55f, 1.0f, 0.88f);
+                    box(vc, m, light, 0.18f, 0.12f, -0.24f, 0.22f, 0.50f, 0.30f, 0.55f, 1.0f, 0.88f);
+                }
+                case 4 -> {
+                    box(vc, m, light, -0.38f, 0.48f, 0.12f, 0.76f, 0.10f, 0.42f, dr, dg, db);
+                    box(vc, m, light, -0.12f, 0.22f, -0.25f, 0.24f, 0.20f, 0.08f, 0.16f, 0.95f, 0.9f);
+                }
+                case 5 -> {
+                    box(vc, m, light, -0.42f, 0.04f, -0.20f, 0.28f, 0.30f, 0.30f, dr, dg, db);
+                    box(vc, m, light, 0.14f, 0.04f, -0.20f, 0.28f, 0.30f, 0.30f, dr, dg, db);
+                    box(vc, m, light, -0.22f, 0.28f, -0.25f, 0.44f, 0.12f, 0.32f, 0.72f, 0.88f, 0.58f);
+                }
+                case 6 -> {
+                    box(vc, m, light, -0.62f, 0.36f, -0.12f, 0.24f, 0.48f, 0.30f, r, g, b);
+                    box(vc, m, light, 0.38f, 0.36f, -0.12f, 0.24f, 0.48f, 0.30f, r, g, b);
+                }
+                case 7 -> {
+                    box(vc, m, light, -0.52f, 0.58f, 0.06f, 0.48f, 0.08f, 0.52f, dr, dg, db);
+                    box(vc, m, light, 0.04f, 0.58f, 0.06f, 0.48f, 0.08f, 0.52f, dr, dg, db);
+                }
+                case 8 -> {
+                    box(vc, m, light, -0.48f, 0.10f, 0.12f, 0.22f, 0.56f, 0.10f, dr, dg, db);
+                    box(vc, m, light, 0.26f, 0.10f, 0.12f, 0.22f, 0.56f, 0.10f, dr, dg, db);
+                }
+                case 9 -> {
+                    box(vc, m, light, -0.40f, 0.20f, -0.22f, 0.80f, 0.12f, 0.08f, 0.08f, 0.95f, 0.25f);
+                    box(vc, m, light, -0.12f, 0.05f, -0.24f, 0.24f, 0.42f, 0.06f, 0.08f, 0.95f, 0.25f);
+                }
+                case 10 -> {
+                    box(vc, m, light, -0.42f, 0.16f, 0.14f, 0.22f, 0.42f, 0.10f, 0.72f, 0.72f, 0.88f);
+                    box(vc, m, light, 0.20f, 0.16f, 0.14f, 0.22f, 0.42f, 0.10f, 0.72f, 0.72f, 0.88f);
+                    box(vc, m, light, -0.08f, 0.72f, -0.18f, 0.16f, 0.22f, 0.22f, 0.86f, 0.86f, 0.92f);
+                }
+                case 11 -> {
+                    box(vc, m, light, -0.42f, 0.06f, -0.20f, 0.84f, 0.16f, 0.36f, dr, dg, db);
+                    box(vc, m, light, -0.16f, -0.10f, -0.22f, 0.32f, 0.18f, 0.36f, r, g, b);
+                }
+                case 12 -> {
+                    box(vc, m, light, -0.40f, 0.56f, 0.06f, 0.20f, 0.12f, 0.46f, 0.18f, 0.72f, 0.20f);
+                    box(vc, m, light, 0.20f, 0.20f, 0.06f, 0.20f, 0.12f, 0.46f, 0.18f, 0.72f, 0.20f);
+                    box(vc, m, light, -0.12f, 0.30f, -0.24f, 0.24f, 0.12f, 0.08f, 0.46f, 0.9f, 0.24f);
+                }
+                case 13 -> {
+                    box(vc, m, light, -0.40f, 0.56f, -0.18f, 0.18f, 0.32f, 0.24f, 0.98f, 0.54f, 0.08f);
+                    box(vc, m, light, 0.22f, 0.56f, -0.18f, 0.18f, 0.32f, 0.24f, 0.98f, 0.54f, 0.08f);
+                }
+                case 14 -> {
+                    box(vc, m, light, -0.48f, 0.18f, -0.08f, 0.16f, 0.44f, 0.28f, 0.92f, 0.92f, 0.92f);
+                    box(vc, m, light, 0.32f, 0.18f, -0.08f, 0.16f, 0.44f, 0.28f, 0.92f, 0.92f, 0.92f);
+                }
+                case 15 -> {
+                    box(vc, m, light, -0.46f, 0.40f, -0.20f, 0.18f, 0.42f, 0.26f, dr, dg, db);
+                    box(vc, m, light, 0.28f, 0.40f, -0.20f, 0.18f, 0.42f, 0.26f, dr, dg, db);
+                    box(vc, m, light, -0.36f, 0.10f, 0.18f, 0.72f, 0.18f, 0.12f, r, g, b);
+                }
+                case 16 -> {
+                    box(vc, m, light, -0.54f, 0.34f, 0.10f, 0.44f, 0.38f, 0.08f, dr, dg, db);
+                    box(vc, m, light, 0.10f, 0.34f, 0.10f, 0.44f, 0.38f, 0.08f, dr, dg, db);
+                }
+                case 17 -> {
+                    box(vc, m, light, -0.42f, 0.10f, -0.22f, 0.24f, 0.52f, 0.30f, 0.64f, 0.35f, 0.92f);
+                    box(vc, m, light, 0.18f, 0.10f, -0.22f, 0.24f, 0.52f, 0.30f, 0.64f, 0.35f, 0.92f);
+                    box(vc, m, light, -0.10f, 0.32f, -0.26f, 0.20f, 0.22f, 0.06f, 0.9f, 0.8f, 1.0f);
+                }
+                case 18 -> {
+                    box(vc, m, light, -0.50f, 0.28f, -0.16f, 0.18f, 0.48f, 0.26f, dr, dg, db);
+                    box(vc, m, light, 0.32f, 0.28f, -0.16f, 0.18f, 0.48f, 0.26f, dr, dg, db);
+                    box(vc, m, light, -0.08f, 0.50f, -0.26f, 0.16f, 0.18f, 0.08f, 1.0f, 0.82f, 0.28f);
+                }
+                case 19 -> {
+                    box(vc, m, light, -0.46f, 0.64f, 0.06f, 0.20f, 0.12f, 0.48f, dr, dg, db);
+                    box(vc, m, light, 0.26f, 0.64f, 0.06f, 0.20f, 0.12f, 0.48f, dr, dg, db);
+                    box(vc, m, light, -0.10f, 0.10f, 0.18f, 0.20f, 0.12f, 0.42f, r, g, b);
+                }
+                case 20 -> {
+                    box(vc, m, light, -0.48f, 0.20f, -0.18f, 0.22f, 0.34f, 0.24f, 0.58f, 1.0f, 0.48f);
+                    box(vc, m, light, 0.26f, 0.20f, -0.18f, 0.22f, 0.34f, 0.24f, 0.58f, 1.0f, 0.48f);
+                    box(vc, m, light, -0.14f, 0.58f, -0.22f, 0.28f, 0.20f, 0.28f, 0.58f, 1.0f, 0.48f);
+                }
+                case 21 -> {
+                    box(vc, m, light, -0.50f, 0.30f, 0.08f, 0.38f, 0.14f, 0.46f, dr, dg, db);
+                    box(vc, m, light, 0.12f, 0.30f, 0.08f, 0.38f, 0.14f, 0.46f, dr, dg, db);
+                }
+                case 22 -> {
+                    box(vc, m, light, -0.52f, 0.56f, -0.14f, 0.24f, 0.26f, 0.30f, dr, dg, db);
+                    box(vc, m, light, 0.28f, 0.56f, -0.14f, 0.24f, 0.26f, 0.30f, dr, dg, db);
+                    box(vc, m, light, -0.12f, 0.12f, 0.16f, 0.24f, 0.16f, 0.42f, r, g, b);
+                }
+                case 23 -> {
+                    box(vc, m, light, -0.48f, 0.16f, 0.14f, 0.20f, 0.44f, 0.10f, 0.94f, 0.44f, 0.42f);
+                    box(vc, m, light, 0.28f, 0.16f, 0.14f, 0.20f, 0.44f, 0.10f, 0.94f, 0.44f, 0.42f);
+                    box(vc, m, light, -0.08f, 0.08f, -0.24f, 0.16f, 0.52f, 0.06f, 0.94f, 0.44f, 0.42f);
+                }
+                case 24 -> {
+                    box(vc, m, light, -0.56f, 0.22f, -0.12f, 0.18f, 0.46f, 0.24f, 0.42f, 0.9f, 1.0f);
+                    box(vc, m, light, 0.38f, 0.22f, -0.12f, 0.18f, 0.46f, 0.24f, 0.42f, 0.9f, 1.0f);
+                    box(vc, m, light, -0.08f, 0.66f, -0.20f, 0.16f, 0.16f, 0.20f, 0.42f, 0.9f, 1.0f);
+                }
+                case 25 -> {
+                    box(vc, m, light, -0.48f, 0.12f, -0.18f, 0.28f, 0.54f, 0.34f, dr, dg, db);
+                    box(vc, m, light, 0.20f, 0.12f, -0.18f, 0.28f, 0.54f, 0.34f, dr, dg, db);
+                    box(vc, m, light, -0.12f, 0.66f, -0.20f, 0.24f, 0.14f, 0.28f, r, g, b);
+                }
+                case 26 -> {
+                    box(vc, m, light, -0.50f, 0.10f, 0.08f, 0.40f, 0.48f, 0.10f, dr, dg, db);
+                    box(vc, m, light, 0.10f, 0.10f, 0.08f, 0.40f, 0.48f, 0.10f, dr, dg, db);
+                    box(vc, m, light, -0.38f, 0.08f, -0.26f, 0.76f, 0.14f, 0.42f, r, g, b);
+                }
+                case 27 -> {
+                    box(vc, m, light, -0.42f, 0.16f, -0.22f, 0.84f, 0.50f, 0.12f, 0.95f, 0.28f, 0.06f);
+                    box(vc, m, light, -0.24f, 0.28f, -0.28f, 0.48f, 0.18f, 0.08f, 1.0f, 0.72f, 0.12f);
+                }
+                case 28 -> {
+                    box(vc, m, light, -0.42f, 0.62f, -0.12f, 0.20f, 0.24f, 0.22f, dr, dg, db);
+                    box(vc, m, light, 0.22f, 0.62f, -0.12f, 0.20f, 0.24f, 0.22f, dr, dg, db);
+                    box(vc, m, light, -0.08f, 0.12f, -0.25f, 0.16f, 0.50f, 0.08f, 0.94f, 0.76f, 0.20f);
+                }
+                case 29 -> {
+                    box(vc, m, light, -0.50f, 0.20f, -0.18f, 0.28f, 0.38f, 0.28f, 0.12f, 0.92f, 0.92f);
+                    box(vc, m, light, 0.22f, 0.20f, -0.18f, 0.28f, 0.38f, 0.28f, 0.12f, 0.92f, 0.92f);
+                    box(vc, m, light, -0.10f, 0.48f, -0.28f, 0.20f, 0.16f, 0.08f, 0.12f, 0.92f, 0.92f);
+                }
+                case 30 -> {
+                    box(vc, m, light, -0.48f, 0.08f, -0.22f, 0.26f, 0.30f, 0.36f, dr, dg, db);
+                    box(vc, m, light, 0.22f, 0.38f, -0.22f, 0.26f, 0.30f, 0.36f, dr, dg, db);
+                    box(vc, m, light, -0.12f, 0.28f, -0.28f, 0.24f, 0.22f, 0.08f, r, g, b);
+                }
+                case 31 -> {
+                    box(vc, m, light, -0.48f, 0.16f, 0.08f, 0.26f, 0.52f, 0.12f, dr, dg, db);
+                    box(vc, m, light, 0.22f, 0.16f, 0.08f, 0.26f, 0.52f, 0.12f, dr, dg, db);
+                    box(vc, m, light, -0.18f, 0.28f, -0.28f, 0.36f, 0.20f, 0.08f, 0.98f, 0.72f, 0.34f);
+                }
+                case 32 -> {
+                    box(vc, m, light, -0.48f, 0.56f, 0.04f, 0.32f, 0.12f, 0.50f, dr, dg, db);
+                    box(vc, m, light, 0.16f, 0.56f, 0.04f, 0.32f, 0.12f, 0.50f, dr, dg, db);
+                    box(vc, m, light, -0.12f, 0.04f, 0.14f, 0.24f, 0.18f, 0.40f, r, g, b);
+                }
+                case 33 -> {
+                    box(vc, m, light, -0.44f, 0.12f, -0.24f, 0.88f, 0.40f, 0.38f, dr, dg, db);
+                    box(vc, m, light, -0.30f, 0.18f, -0.30f, 0.60f, 0.12f, 0.08f, 0.98f, 0.9f, 0.18f);
+                }
+                case 34 -> {
+                    box(vc, m, light, -0.48f, 0.52f, 0.08f, 0.26f, 0.12f, 0.48f, 1.0f, 0.72f, 0.88f);
+                    box(vc, m, light, 0.22f, 0.52f, 0.08f, 0.26f, 0.12f, 0.48f, 1.0f, 0.72f, 0.88f);
+                    box(vc, m, light, -0.10f, 0.68f, -0.18f, 0.20f, 0.20f, 0.24f, 1.0f, 0.88f, 0.96f);
+                }
+                case 35 -> {
+                    box(vc, m, light, -0.46f, 0.18f, -0.20f, 0.20f, 0.40f, 0.28f, dr, dg, db);
+                    box(vc, m, light, 0.26f, 0.18f, -0.20f, 0.20f, 0.40f, 0.28f, dr, dg, db);
+                    box(vc, m, light, -0.30f, 0.62f, -0.24f, 0.60f, 0.10f, 0.08f, 0.88f, 0.76f, 0.34f);
+                }
+                case 36 -> {
+                    box(vc, m, light, -0.46f, 0.12f, -0.24f, 0.92f, 0.58f, 0.42f, dr, dg, db);
+                    box(vc, m, light, -0.18f, 0.24f, -0.30f, 0.36f, 0.22f, 0.08f, 0.96f, 0.9f, 0.54f);
+                }
+                case 37 -> {
+                    box(vc, m, light, -0.50f, 0.50f, 0.08f, 0.36f, 0.16f, 0.44f, dr, dg, db);
+                    box(vc, m, light, 0.14f, 0.50f, 0.08f, 0.36f, 0.16f, 0.44f, dr, dg, db);
+                    box(vc, m, light, -0.12f, 0.02f, 0.10f, 0.24f, 0.12f, 0.44f, r, g, b);
+                }
+                case 38 -> {
+                    box(vc, m, light, -0.48f, 0.18f, 0.12f, 0.24f, 0.54f, 0.10f, 0.72f, 1.0f, 0.34f);
+                    box(vc, m, light, 0.24f, 0.18f, 0.12f, 0.24f, 0.54f, 0.10f, 0.72f, 1.0f, 0.34f);
+                    box(vc, m, light, -0.14f, 0.26f, -0.28f, 0.28f, 0.26f, 0.08f, 1.0f, 0.88f, 0.30f);
+                }
+                case 39 -> {
+                    box(vc, m, light, -0.50f, 0.32f, 0.08f, 0.28f, 0.18f, 0.48f, 0.48f, 0.42f, 0.9f);
+                    box(vc, m, light, 0.22f, 0.32f, 0.08f, 0.28f, 0.18f, 0.48f, 0.48f, 0.42f, 0.9f);
+                    box(vc, m, light, -0.18f, 0.18f, -0.28f, 0.36f, 0.36f, 0.08f, 0.88f, 0.84f, 1.0f);
+                }
+                default -> {
+                }
+            }
         }
 
         private static void submitPart(PoseStack poseStack, SubmitNodeCollector collector, int packedLight,
