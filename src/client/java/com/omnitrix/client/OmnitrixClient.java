@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.omnitrix.AlienData;
 import com.omnitrix.OmnitrixMod;
 import net.fabricmc.api.ClientModInitializer;
+import net.minecraft.client.Minecraft;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.model.player.PlayerModel;
@@ -47,6 +48,10 @@ public class OmnitrixClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             if (mc.player == null || mc.level == null) {
                 joinTicks = 0;
+                gWasPressed = false;
+                mWasPressed = false;
+                rWasPressed = false;
+                jumpWasPressed = false;
                 return;
             }
 
@@ -78,6 +83,7 @@ public class OmnitrixClient implements ClientModInitializer {
             if (clientCurrentAlien >= 0 && AlienData.ALIENS[clientCurrentAlien].lowGravity()) {
                 if (mc.player.onGround()) {
                     airJumpsRemaining = 6;
+                    jumpWasPressed = false;
                 } else {
                     boolean jumpDown = mc.options.keyJump.isDown();
                     if (jumpDown && !jumpWasPressed && airJumpsRemaining > 0) {
@@ -89,7 +95,7 @@ public class OmnitrixClient implements ClientModInitializer {
                 }
             }
 
-            if (mc.options.getCameraType().isFirstPerson() && mc.player.tickCount % 4 == 0) {
+            if (clientCurrentAlien >= 0 && mc.options.getCameraType().isFirstPerson() && mc.player.tickCount % 4 == 0) {
                 Vec3 look = mc.player.getLookAngle();
                 Vec3 left = new Vec3(look.z, 0, -look.x).normalize().scale(0.32);
                 Vec3 wristPos = mc.player.getEyePosition().add(look.scale(0.45)).add(left).add(0, -0.26, 0);
@@ -107,6 +113,9 @@ public class OmnitrixClient implements ClientModInitializer {
 
         @Override
         public void submit(PoseStack poseStack, SubmitNodeCollector collector, int packedLight, AvatarRenderState state, float yRot, float xRot) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player == null || state.id != mc.player.getId()) return;
+
             collector.submitCustomGeometry(poseStack, RenderTypes.entitySolid(WHITE_TEX), (pose, vc) -> {
                 if (clientCurrentAlien < 0) {
                     poseStack.pushPose();

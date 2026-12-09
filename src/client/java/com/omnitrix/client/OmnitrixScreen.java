@@ -17,7 +17,7 @@ public class OmnitrixScreen extends Screen {
     private boolean showTutorial;
 
     public OmnitrixScreen(boolean showTutorial) {
-        super(Component.literal("Omnitrix Hologram Interface"));
+        super(Component.literal("Omnitrix • Alien Selector"));
         this.showTutorial = showTutorial;
     }
 
@@ -28,7 +28,7 @@ public class OmnitrixScreen extends Screen {
         int cy = this.height / 2;
 
         if (showTutorial) {
-            this.addRenderableWidget(Button.builder(Component.literal("§a§lSTART OMNITRIX (GOT IT)"), btn -> {
+            this.addRenderableWidget(Button.builder(Component.literal("Begin"), btn -> {
                 this.showTutorial = false;
                 OmnitrixClient.clientTutorialSeen = true;
                 ClientPlayNetworking.send(new OmnitrixMod.ActionPayload(3, -1));
@@ -37,22 +37,22 @@ public class OmnitrixScreen extends Screen {
             return;
         }
 
-        this.addRenderableWidget(Button.builder(Component.literal("§e? Guide"), btn -> {
+        this.addRenderableWidget(Button.builder(Component.literal("Guide"), btn -> {
             this.showTutorial = true;
             this.init();
         }).bounds(cx - 165, cy - 112, 65, 18).build());
 
-        this.addRenderableWidget(Button.builder(Component.literal("< Prev"), btn -> {
+        this.addRenderableWidget(Button.builder(Component.literal("‹ Previous"), btn -> {
             page = (page + 4) % 5;
             this.init();
         }).bounds(cx - 165, cy + 96, 70, 20).build());
 
-        this.addRenderableWidget(Button.builder(Component.literal("§cHuman Form (M)"), btn -> {
+        this.addRenderableWidget(Button.builder(Component.literal("Revert (M)"), btn -> {
             ClientPlayNetworking.send(new OmnitrixMod.ActionPayload(1, -1));
             this.onClose();
         }).bounds(cx - 60, cy + 96, 120, 20).build());
 
-        this.addRenderableWidget(Button.builder(Component.literal("Next >"), btn -> {
+        this.addRenderableWidget(Button.builder(Component.literal("Next ›"), btn -> {
             page = (page + 1) % 5;
             this.init();
         }).bounds(cx + 95, cy + 96, 70, 20).build());
@@ -69,10 +69,13 @@ public class OmnitrixScreen extends Screen {
             int bx = cx - 165 + (col * 84);
             int by = cy - 85 + (row * 88);
 
-            String btnText = unlocked ? "§aTRANSFORM" : "§cUNLOCK";
+            String btnText = unlocked ? "Transform" : "Unlock";
+            if (OmnitrixClient.clientCurrentAlien == alienId) {
+                btnText = "Active";
+            }
             this.addRenderableWidget(Button.builder(Component.literal(btnText), btn -> {
                 ClientPlayNetworking.send(new OmnitrixMod.ActionPayload(0, alienId));
-                if (unlocked) this.onClose();
+                this.onClose();
             }).bounds(bx + 6, by + 62, 66, 16).build());
         }
     }
@@ -86,21 +89,24 @@ public class OmnitrixScreen extends Screen {
         if (showTutorial) {
             g.fill(cx - 180, cy - 95, cx + 180, cy + 105, 0xEE041808);
             g.outline(cx - 180, cy - 95, 360, 200, 0xFF00FF44);
-            g.centeredText(this.font, "§a§l=== OMNITRIX SYSTEM MANUAL ===", cx, cy - 82, 0x00FF44);
-            g.text(this.font, "§e1. Press [G] or [O]: §fOpen 40-Alien Hologram Wheel", cx - 165, cy - 58, 0xFFFFFF);
-            g.text(this.font, "§e2. Press [M]: §fRevert back to Human Form", cx - 165, cy - 40, 0xFFFFFF);
-            g.text(this.font, "§e3. Press [R]: §fFire Alien Elemental Power (Fire, Ice, Laser, Bolt)", cx - 165, cy - 22, 0xFFFFFF);
-            g.text(this.font, "§e4. Double Spacebar: §fFly with Flying Aliens", cx - 165, cy - 4, 0xFFFFFF);
-            g.text(this.font, "§e5. Gravattack / Alien X: §fMulti-Jump in Mid-Air (Zero Gravity)", cx - 165, cy + 14, 0xFFFFFF);
-            g.text(this.font, "§e6. Unlock Quests: §fCollect items & click UNLOCK for Sword & Shield", cx - 165, cy + 32, 0xFFFFFF);
-            g.text(this.font, "§e7. Press [F5]: §fView Full 3D Custom Alien Body Model!", cx - 165, cy + 50, 0x55FF55);
+            g.centeredText(this.font, "OMNITRIX FIELD GUIDE", cx, cy - 82, 0xFF55FF55);
+            g.text(this.font, "G or O  Open the 40-alien selector", cx - 165, cy - 58, 0xFFFFFFFF);
+            g.text(this.font, "M  Revert to human form", cx - 165, cy - 40, 0xFFFFFFFF);
+            g.text(this.font, "R  Use your current alien's power", cx - 165, cy - 22, 0xFFFFFFFF);
+            g.text(this.font, "Flying aliens  Double-tap Jump to fly", cx - 165, cy - 4, 0xFFFFFFFF);
+            g.text(this.font, "Gravattack and Alien X  Gain extra mid-air jumps", cx - 165, cy + 14, 0xFFFFFFFF);
+            g.text(this.font, "Unlocks  Bring the listed items; each alien unlocks once", cx - 165, cy + 32, 0xFFFFFFFF);
+            g.text(this.font, "Each unlock grants a themed sword, shield, and bonus health.", cx - 165, cy + 50, 0xFFAAFFAA);
             super.extractRenderState(g, mouseX, mouseY, partialTick);
             return;
         }
 
         g.fill(cx - 175, cy - 118, cx + 175, cy + 122, 0xDD021205);
         g.outline(cx - 175, cy - 118, 350, 240, 0xFF00FF44);
-        g.centeredText(this.font, "§a§lOMNITRIX HOLOGRAM - PAGE " + (page + 1) + " / 5", cx, cy - 108, 0x00FF44);
+        g.centeredText(this.font, "OMNITRIX  •  ALIENS  " + (page + 1) + " / 5", cx, cy - 108, 0xFF55FF55);
+        if (OmnitrixClient.clientCurrentAlien >= 0) {
+            g.centeredText(this.font, "Active: " + AlienData.ALIENS[OmnitrixClient.clientCurrentAlien].name(), cx, cy - 96, 0xFFFFFFFF);
+        }
 
         int startIdx = page * 8;
         for (int i = 0; i < 8; i++) {
@@ -108,6 +114,7 @@ public class OmnitrixScreen extends Screen {
             if (alienId >= AlienData.ALIENS.length) break;
             AlienData.Alien alien = AlienData.ALIENS[alienId];
             boolean unlocked = ((OmnitrixClient.clientUnlockedMask >> alienId) & 1L) == 1L;
+            boolean active = OmnitrixClient.clientCurrentAlien == alienId;
 
             int col = i % 4;
             int row = i / 4;
@@ -115,14 +122,12 @@ public class OmnitrixScreen extends Screen {
             int by = cy - 85 + (row * 88);
 
             g.fill(bx, by, bx + 78, by + 84, unlocked ? 0xBB0A2A12 : 0xBB250A0A);
-            g.outline(bx, by, 78, 84, unlocked ? 0xFF00FF44 : 0xFFFF4444);
+            g.outline(bx, by, 78, 84, active ? 0xFFFFD54A : (unlocked ? 0xFF00FF44 : 0xFFFF6666));
 
             drawAlienPortrait(g, alien, bx + 23, by + 4);
 
-            g.centeredText(this.font, "§f" + alien.name(), bx + 39, by + 39, 0xFFFFFF);
-            String sizeLabel = alien.scale() < 0.8f ? "§bSmall (" + alien.scale() + "x)" :
-                               (alien.scale() > 1.4f ? "§6Giant (" + alien.scale() + "x)" : "§eNormal (" + alien.scale() + "x)");
-            g.centeredText(this.font, sizeLabel, bx + 39, by + 50, 0xFFFF55);
+            g.centeredText(this.font, alien.name(), bx + 39, by + 39, 0xFFFFFFFF);
+            g.centeredText(this.font, alien.element(), bx + 39, by + 50, 0xFFCCDDCC);
         }
 
         super.extractRenderState(g, mouseX, mouseY, partialTick);
@@ -139,13 +144,13 @@ public class OmnitrixScreen extends Screen {
                 AlienData.Alien alien = AlienData.ALIENS[alienId];
                 boolean unlocked = ((OmnitrixClient.clientUnlockedMask >> alienId) & 1L) == 1L;
                 List<Component> tip = new ArrayList<>();
-                tip.add(Component.literal("§a§l" + alien.name() + " §7[" + alien.element() + "]"));
-                tip.add(Component.literal("§eScale: §f" + alien.scale() + "x"));
+                tip.add(Component.literal(alien.name() + "  •  " + alien.element()));
+                tip.add(Component.literal("Size: " + alien.scale() + "×"));
                 if (unlocked) {
-                    tip.add(Component.literal("§aUnlocked! Click TRANSFORM"));
+                    tip.add(Component.literal("Unlocked — select to transform"));
                 } else {
                     String itemName = new ItemStack(alien.questItem()).getHoverName().getString();
-                    tip.add(Component.literal("§cLocked - Needs: §f" + alien.questCount() + "x " + itemName));
+                    tip.add(Component.literal("Unlock: " + alien.questCount() + " × " + itemName));
                 }
                 g.setComponentTooltipForNextFrame(this.font, tip, mouseX, mouseY);
             }

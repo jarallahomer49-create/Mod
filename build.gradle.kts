@@ -18,7 +18,7 @@ loom {
 	splitEnvironmentSourceSets()
 
 	mods {
-		register("template-mod") {
+		register("omnitrix") {
 			sourceSet(sourceSets.main.get())
 			sourceSet(sourceSets.getByName("client"))
 		}
@@ -28,7 +28,7 @@ loom {
 fabricApi {
 	configureDataGeneration {
 		client = true
-		modId = "template-mod"
+		modId = "omnitrix"
 	}
 }
 

@@ -3,7 +3,7 @@
   "id": "omnitrix",
   "version": "1.0.0",
   "name": "Omnitrix 40 Aliens Arsenal",
-  "description": "Ben 10 Omnitrix mod for Fabric 26.3 with 40 3D aliens, English hologram UI, custom swords & shields.",
+  "description": "Transform into 40 aliens, unlock them through item quests, and use their abilities in an English-language Omnitrix interface.",
   "authors": ["Omar"],
   "contact": {},
   "license": "CC0-1.0",
@@ -14,7 +14,7 @@
   },
   "mixins": [
     {
-      "config": "template-mod.client.mixins.json",
+      "config": "omnitrix.client.mixins.json",
       "environment": "client"
     }
   ],

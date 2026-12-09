@@ -1,9 +1,29 @@
-# Template Mod
+# Omnitrix: 40 Aliens Arsenal
 
-## Setup
+A Fabric mod for Minecraft 26.3. Collect the required items to unlock aliens, transform, and use alien abilities. Player unlocks and tutorial progress are saved per world.
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+## Requirements
 
-## License
+- Minecraft 26.3
+- Fabric Loader 0.20.1 or newer
+- Fabric API
+- Java 25 or newer
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+## Controls
+
+| Key | Action |
+| --- | --- |
+| G or O | Open the alien selector |
+| M | Revert to human form |
+| R | Use the active alien's power |
+| Double-tap Jump | Fly while transformed into a flying alien |
+
+Gravattack and Alien X can perform extra mid-air jumps. Use the selector's guide for the in-game controls and unlock instructions.
+
+## Build
+
+Run `./gradlew build` on macOS/Linux or `gradlew.bat build` on Windows. The mod jar is created in `build/libs`.
+
+## Notes
+
+The selector includes all 40 entries in `AlienData`. The local player's third-person visuals use stylized procedural overlays rather than individually authored, lore-accurate models; other clients do not yet receive transformation appearance state. The available item models reuse vanilla textures.
