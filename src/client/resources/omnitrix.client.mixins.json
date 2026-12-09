@@ -3,7 +3,8 @@
   "package": "com.omnitrix.client.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "AvatarRendererMixin"
+    "AvatarRendererMixin",
+    "LivingEntityRendererAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

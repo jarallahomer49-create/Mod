@@ -1,4 +1,8 @@
 {
   "item.omnitrix.alien_sword": "Alien Sword",
-  "item.omnitrix.alien_shield": "Alien Shield"
+  "item.omnitrix.alien_shield": "Alien Shield",
+  "key.category.omnitrix.controls": "Omnitrix",
+  "key.omnitrix.open_selector": "Open alien selector",
+  "key.omnitrix.revert": "Revert transformation",
+  "key.omnitrix.use_power": "Use alien power"
 }

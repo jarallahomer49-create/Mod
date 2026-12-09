@@ -47,7 +47,7 @@ public class OmnitrixScreen extends Screen {
             this.init();
         }).bounds(cx - 165, cy + 96, 70, 20).build());
 
-        this.addRenderableWidget(Button.builder(Component.literal("Revert (M)"), btn -> {
+        this.addRenderableWidget(Button.builder(Component.literal("Revert (" + OmnitrixClient.revertKey.getTranslatedKeyMessage().getString() + ")"), btn -> {
             ClientPlayNetworking.send(new OmnitrixMod.ActionPayload(1, -1));
             this.onClose();
         }).bounds(cx - 60, cy + 96, 120, 20).build());
@@ -90,13 +90,13 @@ public class OmnitrixScreen extends Screen {
             g.fill(cx - 180, cy - 95, cx + 180, cy + 105, 0xEE041808);
             g.outline(cx - 180, cy - 95, 360, 200, 0xFF00FF44);
             g.centeredText(this.font, "OMNITRIX FIELD GUIDE", cx, cy - 82, 0xFF55FF55);
-            g.text(this.font, "G or O  Open the 40-alien selector", cx - 165, cy - 58, 0xFFFFFFFF);
-            g.text(this.font, "M  Revert to human form", cx - 165, cy - 40, 0xFFFFFFFF);
-            g.text(this.font, "R  Use your current alien's power", cx - 165, cy - 22, 0xFFFFFFFF);
+            g.text(this.font, "Open the 40-alien selector (" + OmnitrixClient.openSelectorKey.getTranslatedKeyMessage().getString() + ")", cx - 165, cy - 58, 0xFFFFFFFF);
+            g.text(this.font, "Revert to human form (" + OmnitrixClient.revertKey.getTranslatedKeyMessage().getString() + ")", cx - 165, cy - 40, 0xFFFFFFFF);
+            g.text(this.font, "Use your alien's power (" + OmnitrixClient.usePowerKey.getTranslatedKeyMessage().getString() + ")", cx - 165, cy - 22, 0xFFFFFFFF);
             g.text(this.font, "Flying aliens  Double-tap Jump to fly", cx - 165, cy - 4, 0xFFFFFFFF);
             g.text(this.font, "Gravattack and Alien X  Gain extra mid-air jumps", cx - 165, cy + 14, 0xFFFFFFFF);
             g.text(this.font, "Unlocks  Bring the listed items; each alien unlocks once", cx - 165, cy + 32, 0xFFFFFFFF);
-            g.text(this.font, "Each unlock grants a themed sword, shield, and bonus health.", cx - 165, cy + 50, 0xFFAAFFAA);
+            g.text(this.font, "Unlocks grant a sword, shield, and bonus health.", cx - 165, cy + 50, 0xFFAAFFAA);
             super.extractRenderState(g, mouseX, mouseY, partialTick);
             return;
         }

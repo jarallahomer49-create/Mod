@@ -18,7 +18,7 @@ A Fabric mod for Minecraft 26.3. Collect the required items to unlock aliens, tr
 | R | Use the active alien's power |
 | Double-tap Jump | Fly while transformed into a flying alien |
 
-Gravattack and Alien X can perform extra mid-air jumps. Use the selector's guide for the in-game controls and unlock instructions.
+The Omnitrix keys can be remapped under **Options → Controls → Omnitrix**. Gravattack and Alien X can perform extra mid-air jumps. Use the selector's guide for unlock instructions.
 
 ## Build
 
@@ -26,4 +26,4 @@ Run `./gradlew build` on macOS/Linux or `gradlew.bat build` on Windows. The mod 
 
 ## Notes
 
-The selector includes all 40 entries in `AlienData`. The local player's third-person visuals use stylized procedural overlays rather than individually authored, lore-accurate models; other clients do not yet receive transformation appearance state. The available item models reuse vanilla textures.
+The selector includes all 40 entries in `AlienData`. Transformation appearance state is synchronized to connected clients. Third-person alien overlays and the first-person wrist device use procedural geometry, not individually authored, lore-accurate models. The available item models reuse vanilla textures.

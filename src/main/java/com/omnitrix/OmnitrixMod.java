@@ -47,6 +47,8 @@ import net.minecraft.world.phys.Vec3;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.StandardCopyOption;
 import java.util.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -66,9 +68,10 @@ public class OmnitrixMod implements ModInitializer {
         public boolean tutorialSeen = false;
     }
 
-    public record SyncPayload(int currentAlien, long unlockedMask, int bonusHearts, boolean tutorialSeen) implements CustomPacketPayload {
+    public record SyncPayload(int entityId, int currentAlien, long unlockedMask, int bonusHearts, boolean tutorialSeen) implements CustomPacketPayload {
         public static final Type<SyncPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(MOD_ID, "sync"));
         public static final StreamCodec<FriendlyByteBuf, SyncPayload> CODEC = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, SyncPayload::entityId,
             ByteBufCodecs.VAR_INT, SyncPayload::currentAlien,
             ByteBufCodecs.VAR_LONG, SyncPayload::unlockedMask,
             ByteBufCodecs.VAR_INT, SyncPayload::bonusHearts,
@@ -106,7 +109,14 @@ public class OmnitrixMod implements ModInitializer {
             PlayerOmniData data = loadPlayerData(player);
             PLAYER_DATA.put(player.getUUID(), data);
             applyAlienState(player, data, false);
-            syncToClient(player, data);
+            for (ServerPlayer onlinePlayer : server.getPlayerList().getPlayers()) {
+                if (onlinePlayer == player) continue;
+                PlayerOmniData onlineData = PLAYER_DATA.get(onlinePlayer.getUUID());
+                if (onlineData != null) {
+                    sendSync(player, syncPayload(onlinePlayer, onlineData));
+                }
+            }
+            syncToClients(player, data);
         });
 
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
@@ -114,6 +124,10 @@ public class OmnitrixMod implements ModInitializer {
             PlayerOmniData data = PLAYER_DATA.remove(player.getUUID());
             if (data != null) savePlayerData(player, data);
             NEXT_ATTACK_TICK.remove(player.getUUID());
+            SyncPayload removedPayload = new SyncPayload(player.getId(), -1, 0L, 0, false);
+            for (ServerPlayer onlinePlayer : server.getPlayerList().getPlayers()) {
+                if (onlinePlayer != player) sendSync(onlinePlayer, removedPayload);
+            }
         });
 
         ServerPlayNetworking.registerGlobalReceiver(ActionPayload.TYPE, (payload, context) -> {
@@ -144,7 +158,7 @@ public class OmnitrixMod implements ModInitializer {
                     }
                 }
                 savePlayerData(player, data);
-                syncToClient(player, data);
+                syncToClients(player, data);
             });
         });
 
@@ -339,8 +353,19 @@ if (freeze) e.setTicksFrozen(200);
 }
 }
 }
-public static void syncToClient(ServerPlayer player, PlayerOmniData data) {
-ServerPlayNetworking.send(player, new SyncPayload(data.currentAlien, data.unlockedMask, data.bonusHearts, data.tutorialSeen));
+private static SyncPayload syncPayload(ServerPlayer player, PlayerOmniData data) {
+return new SyncPayload(player.getId(), data.currentAlien, data.unlockedMask, data.bonusHearts, data.tutorialSeen);
+}
+private static void syncToClients(ServerPlayer player, PlayerOmniData data) {
+SyncPayload payload = syncPayload(player, data);
+for (ServerPlayer recipient : player.level().getServer().getPlayerList().getPlayers()) {
+sendSync(recipient, payload);
+}
+}
+private static void sendSync(ServerPlayer recipient, SyncPayload payload) {
+if (ServerPlayNetworking.canSend(recipient, SyncPayload.TYPE)) {
+ServerPlayNetworking.send(recipient, payload);
+}
 }
 private Path getSavePath(ServerPlayer player) {
 Path dir = player.level().getServer().getWorldPath(LevelResource.ROOT).resolve("omnitrix_saves");
@@ -350,12 +375,22 @@ private void savePlayerData(ServerPlayer player, PlayerOmniData data) {
 try {
 Path path = getSavePath(player);
 Files.createDirectories(path.getParent());
+Path temporaryPath = Files.createTempFile(path.getParent(), path.getFileName().toString(), ".tmp");
 CompoundTag tag = new CompoundTag();
 tag.putInt("currentAlien", data.currentAlien);
 tag.putLong("unlockedMask", data.unlockedMask);
 tag.putInt("bonusHearts", data.bonusHearts);
 tag.putBoolean("tutorialSeen", data.tutorialSeen);
-NbtIo.writeCompressed(tag, path);
+try {
+    NbtIo.writeCompressed(tag, temporaryPath);
+    try {
+        Files.move(temporaryPath, path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+    } catch (AtomicMoveNotSupportedException exception) {
+        Files.move(temporaryPath, path, StandardCopyOption.REPLACE_EXISTING);
+    }
+} finally {
+    Files.deleteIfExists(temporaryPath);
+}
 } catch (Exception exception) {
 LOGGER.error("Could not save Omnitrix data for player {}", player.getUUID(), exception);
 }
