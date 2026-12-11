@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:seafood_chowder",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "omnitrix:seafood_chowder",
+    "components": {
+      "minecraft:dyed_color": 15158332,
+      "minecraft:custom_name": {
+        "text": "Red Seafood Chowder"
+      }
+    }
+  }
+}

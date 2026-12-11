@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.omnitrix.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AvatarRendererMixin",
+    "LivingEntityRendererAccessor",
+    "LivingEntityRendererGeoMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

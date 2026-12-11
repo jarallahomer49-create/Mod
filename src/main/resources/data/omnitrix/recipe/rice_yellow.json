@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:rice",
+    "minecraft:yellow_dye"
+  ],
+  "result": {
+    "id": "omnitrix:rice",
+    "components": {
+      "minecraft:dyed_color": 16106818,
+      "minecraft:custom_name": {
+        "text": "Yellow Rice"
+      }
+    }
+  }
+}

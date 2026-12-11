@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:fried_rice",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "id": "omnitrix:fried_rice",
+    "components": {
+      "minecraft:dyed_color": 4569452,
+      "minecraft:custom_name": {
+        "text": "Green Fried Rice"
+      }
+    }
+  }
+}

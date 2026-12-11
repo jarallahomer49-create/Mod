@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:egg",
+    "omnitrix:tomato",
+    "omnitrix:sweet_pepper"
+  ],
+  "result": {
+    "id": "omnitrix:shakshuka",
+    "count": 1
+  }
+}

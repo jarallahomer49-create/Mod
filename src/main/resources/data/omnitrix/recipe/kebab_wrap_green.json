@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:kebab_wrap",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "id": "omnitrix:kebab_wrap",
+    "components": {
+      "minecraft:dyed_color": 4569452,
+      "minecraft:custom_name": {
+        "text": "Green Kebab Wrap"
+      }
+    }
+  }
+}

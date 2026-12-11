@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:vegetable_soup",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "omnitrix:vegetable_soup",
+    "components": {
+      "minecraft:dyed_color": 4429286,
+      "minecraft:custom_name": {
+        "text": "Blue Vegetable Soup"
+      }
+    }
+  }
+}

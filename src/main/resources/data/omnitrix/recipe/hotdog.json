@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bread",
+    "minecraft:porkchop"
+  ],
+  "result": {
+    "id": "omnitrix:hotdog",
+    "count": 1
+  }
+}

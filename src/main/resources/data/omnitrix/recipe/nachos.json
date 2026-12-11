@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:potato",
+    "minecraft:milk_bucket",
+    "omnitrix:sweet_pepper"
+  ],
+  "result": {
+    "id": "omnitrix:nachos",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:rice",
+    "minecraft:egg",
+    "minecraft:carrot"
+  ],
+  "result": {
+    "id": "omnitrix:fried_rice",
+    "count": 1
+  }
+}

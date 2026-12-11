@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:aseeda",
+    "minecraft:yellow_dye"
+  ],
+  "result": {
+    "id": "omnitrix:aseeda",
+    "components": {
+      "minecraft:dyed_color": 16106818,
+      "minecraft:custom_name": {
+        "text": "Yellow Aseeda"
+      }
+    }
+  }
+}

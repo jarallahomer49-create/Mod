@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:lettuce",
+    "omnitrix:tomato",
+    "minecraft:carrot"
+  ],
+  "result": {
+    "id": "omnitrix:salad",
+    "count": 1
+  }
+}

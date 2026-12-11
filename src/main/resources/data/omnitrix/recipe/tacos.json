@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:beef",
+    "omnitrix:sweet_pepper"
+  ],
+  "result": {
+    "id": "omnitrix:tacos",
+    "count": 1
+  }
+}

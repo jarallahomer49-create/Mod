@@ -24,11 +24,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -48,24 +47,32 @@ import net.minecraft.world.phys.Vec3;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.StandardCopyOption;
 import java.util.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class OmnitrixMod implements ModInitializer {
     public static final String MOD_ID = "omnitrix";
+    private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     public static Item ALIEN_SWORD;
     public static Item ALIEN_SHIELD;
     public static final Map<UUID, PlayerOmniData> PLAYER_DATA = new HashMap<>();
+    private static final Map<UUID, Long> NEXT_ATTACK_TICK = new HashMap<>();
 
     public static class PlayerOmniData {
         public int currentAlien = -1;
         public long unlockedMask = 3L;
         public int bonusHearts = 0;
         public boolean tutorialSeen = false;
+        public boolean foodGuideReceived = false;
     }
 
-    public record SyncPayload(int currentAlien, long unlockedMask, int bonusHearts, boolean tutorialSeen) implements CustomPacketPayload {
+    public record SyncPayload(int entityId, int currentAlien, long unlockedMask, int bonusHearts, boolean tutorialSeen) implements CustomPacketPayload {
         public static final Type<SyncPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(MOD_ID, "sync"));
         public static final StreamCodec<FriendlyByteBuf, SyncPayload> CODEC = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, SyncPayload::entityId,
             ByteBufCodecs.VAR_INT, SyncPayload::currentAlien,
             ByteBufCodecs.VAR_LONG, SyncPayload::unlockedMask,
             ByteBufCodecs.VAR_INT, SyncPayload::bonusHearts,
@@ -95,6 +102,8 @@ public class OmnitrixMod implements ModInitializer {
         ALIEN_SHIELD = Registry.register(BuiltInRegistries.ITEM, shieldKey,
             new ShieldItem(new Item.Properties().durability(2500).setId(shieldKey)));
 
+        FoodRegistry.registerAll();
+
         PayloadTypeRegistry.clientboundPlay().register(SyncPayload.TYPE, SyncPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(ActionPayload.TYPE, ActionPayload.CODEC);
 
@@ -102,37 +111,69 @@ public class OmnitrixMod implements ModInitializer {
             ServerPlayer player = handler.getPlayer();
             PlayerOmniData data = loadPlayerData(player);
             PLAYER_DATA.put(player.getUUID(), data);
+            if (!data.foodGuideReceived) {
+                ItemStack guide = FoodRegistry.createStarterGuide();
+                if (!player.getInventory().add(guide)) player.drop(guide, false, Prediction.SERVER_ONLY);
+                data.foodGuideReceived = true;
+                savePlayerData(player, data);
+            }
             applyAlienState(player, data, false);
-            syncToClient(player, data);
+            for (ServerPlayer onlinePlayer : server.getPlayerList().getPlayers()) {
+                if (onlinePlayer == player) continue;
+                PlayerOmniData onlineData = PLAYER_DATA.get(onlinePlayer.getUUID());
+                if (onlineData != null) {
+                    sendSync(player, syncPayload(onlinePlayer, onlineData));
+                }
+            }
+            syncToClients(player, data);
         });
 
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             ServerPlayer player = handler.getPlayer();
             PlayerOmniData data = PLAYER_DATA.remove(player.getUUID());
             if (data != null) savePlayerData(player, data);
+            NEXT_ATTACK_TICK.remove(player.getUUID());
+            SyncPayload removedPayload = new SyncPayload(player.getId(), -1, 0L, 0, false);
+            for (ServerPlayer onlinePlayer : server.getPlayerList().getPlayers()) {
+                if (onlinePlayer != player) sendSync(onlinePlayer, removedPayload);
+            }
         });
 
         ServerPlayNetworking.registerGlobalReceiver(ActionPayload.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
             context.server().execute(() -> {
                 PlayerOmniData data = PLAYER_DATA.computeIfAbsent(player.getUUID(), k -> loadPlayerData(player));
-                if (payload.actionType() == 0 && payload.alienId() >= 0 && payload.alienId() < AlienData.ALIENS.length) {
-                    handleSelectOrUnlock(player, data, payload.alienId());
-                } else if (payload.actionType() == 1) {
-                    data.currentAlien = -1;
-                    applyAlienState(player, data, true);
-                } else if (payload.actionType() == 2) {
-                    fireAlienElementAttack(player, data);
-                } else if (payload.actionType() == 3) {
-                    data.tutorialSeen = true;
+                switch (payload.actionType()) {
+                    case 0 -> {
+                        if (payload.alienId() < 0 || payload.alienId() >= AlienData.ALIENS.length) return;
+                        handleSelectOrUnlock(player, data, payload.alienId());
+                    }
+                    case 1 -> {
+                        if (payload.alienId() != -1) return;
+                        data.currentAlien = -1;
+                        applyAlienState(player, data, true);
+                    }
+                    case 2 -> {
+                        if (payload.alienId() != -1) return;
+                        fireAlienElementAttack(player, data);
+                        return;
+                    }
+                    case 3 -> {
+                        if (payload.alienId() != -1) return;
+                        data.tutorialSeen = true;
+                    }
+                    default -> {
+                        return;
+                    }
                 }
                 savePlayerData(player, data);
-                syncToClient(player, data);
+                syncToClients(player, data);
             });
         });
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                FoodRegistry.tickPlayer(player);
                 PlayerOmniData data = PLAYER_DATA.get(player.getUUID());
                 if (data != null && data.currentAlien >= 0) {
                     tickPassives(player, AlienData.ALIENS[data.currentAlien]);
@@ -149,7 +190,7 @@ public class OmnitrixMod implements ModInitializer {
             int count = player.getInventory().countItem(alien.questItem());
             if (count < alien.questCount()) {
                 String itemName = new ItemStack(alien.questItem()).getHoverName().getString();
-                player.sendSystemMessage(Component.literal("§cNeed " + alien.questCount() + "x " + itemName + " to unlock " + alien.name() + "!"));
+                player.sendSystemMessage(Component.literal("You need " + alien.questCount() + " × " + itemName + " to unlock " + alien.name() + "."));
                 return;
             }
             int remaining = alien.questCount();
@@ -165,16 +206,16 @@ public class OmnitrixMod implements ModInitializer {
             data.bonusHearts += alien.bonusHearts();
 
             ItemStack sword = new ItemStack(ALIEN_SWORD);
-            sword.set(DataComponents.CUSTOM_NAME, Component.literal("§a" + alien.name() + " Blade"));
+            sword.set(DataComponents.CUSTOM_NAME, Component.literal(alien.name() + " Blade"));
             sword.set(DataComponents.DYED_COLOR, new DyedItemColor(alien.color()));
 
             ItemStack shield = new ItemStack(ALIEN_SHIELD);
-            shield.set(DataComponents.CUSTOM_NAME, Component.literal("§b" + alien.name() + " Shield"));
+            shield.set(DataComponents.CUSTOM_NAME, Component.literal(alien.name() + " Shield"));
             shield.set(DataComponents.DYED_COLOR, new DyedItemColor(alien.color()));
 
-            player.getInventory().add(sword);
-            player.getInventory().add(shield);
-            player.sendSystemMessage(Component.literal("§aUnlocked " + alien.name() + "! Received Sword, Shield & +" + (alien.bonusHearts() / 2) + " Hearts!"));
+            player.getInventory().placeItemBackInInventory(sword, false, Prediction.SERVER_ONLY);
+            player.getInventory().placeItemBackInInventory(shield, false, Prediction.SERVER_ONLY);
+            player.sendSystemMessage(Component.literal("Unlocked " + alien.name() + ". You received a sword, a shield, and +" + (alien.bonusHearts() / 2) + " maximum hearts."));
         }
 
         data.currentAlien = id;
@@ -257,6 +298,10 @@ player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 40, 4, true, false))
 }
 private void fireAlienElementAttack(ServerPlayer player, PlayerOmniData data) {
 if (data.currentAlien < 0 || !(player.level() instanceof ServerLevel level)) return;
+long gameTime = level.getGameTime();
+long nextAttack = NEXT_ATTACK_TICK.getOrDefault(player.getUUID(), 0L);
+if (gameTime < nextAttack) return;
+NEXT_ATTACK_TICK.put(player.getUUID(), gameTime + 10);
 AlienData.Alien alien = AlienData.ALIENS[data.currentAlien];
 Vec3 look = player.getLookAngle();
 Vec3 eye = player.getEyePosition().add(look.scale(1.5));
@@ -288,6 +333,7 @@ level.addFreshEntity(bolt);
 case "GRAVITY" -> {
 AABB box = player.getBoundingBox().inflate(10.0);
 for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, box, e -> e != player)) {
+if (target instanceof ServerPlayer targetPlayer && !player.canHarmPlayer(targetPlayer)) continue;
 target.setDeltaMovement(0, 1.2, 0);
 target.hurtServer(level, player.damageSources().magic(), 5.0f * powerScale);
 }
@@ -306,32 +352,59 @@ level.playSound(null, player.blockPosition(), SoundEvents.GUARDIAN_ATTACK, Sound
 }
 private void damageInLine(ServerLevel level, ServerPlayer player, Vec3 look, double range, float damage, boolean freeze) {
 Vec3 start = player.getEyePosition();
+Set<LivingEntity> hitEntities = Collections.newSetFromMap(new IdentityHashMap<>());
 for (double d = 1.0; d <= range; d += 1.0) {
 Vec3 p = start.add(look.scale(d));
 level.sendParticles(freeze ? ParticleTypes.SNOWFLAKE : ParticleTypes.CRIT, p.x, p.y, p.z, 3, 0.1, 0.1, 0.1, 0.01);
 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(p.x - 1.2, p.y - 1.2, p.z - 1.2, p.x + 1.2, p.y + 1.2, p.z + 1.2), ent -> ent != player)) {
+if (!hitEntities.add(e) || e instanceof ServerPlayer targetPlayer && !player.canHarmPlayer(targetPlayer)) continue;
 e.hurtServer(level, player.damageSources().playerAttack(player), damage);
 if (freeze) e.setTicksFrozen(200);
 }
 }
 }
-public static void syncToClient(ServerPlayer player, PlayerOmniData data) {
-ServerPlayNetworking.send(player, new SyncPayload(data.currentAlien, data.unlockedMask, data.bonusHearts, data.tutorialSeen));
+private static SyncPayload syncPayload(ServerPlayer player, PlayerOmniData data) {
+return new SyncPayload(player.getId(), data.currentAlien, data.unlockedMask, data.bonusHearts, data.tutorialSeen);
+}
+private static void syncToClients(ServerPlayer player, PlayerOmniData data) {
+SyncPayload payload = syncPayload(player, data);
+for (ServerPlayer recipient : player.level().getServer().getPlayerList().getPlayers()) {
+sendSync(recipient, payload);
+}
+}
+private static void sendSync(ServerPlayer recipient, SyncPayload payload) {
+if (ServerPlayNetworking.canSend(recipient, SyncPayload.TYPE)) {
+ServerPlayNetworking.send(recipient, payload);
+}
 }
 private Path getSavePath(ServerPlayer player) {
 Path dir = player.level().getServer().getWorldPath(LevelResource.ROOT).resolve("omnitrix_saves");
-try { Files.createDirectories(dir); } catch (Exception ignored) {}
 return dir.resolve(player.getUUID() + ".dat");
 }
 private void savePlayerData(ServerPlayer player, PlayerOmniData data) {
 try {
+Path path = getSavePath(player);
+Files.createDirectories(path.getParent());
+Path temporaryPath = Files.createTempFile(path.getParent(), path.getFileName().toString(), ".tmp");
 CompoundTag tag = new CompoundTag();
 tag.putInt("currentAlien", data.currentAlien);
 tag.putLong("unlockedMask", data.unlockedMask);
 tag.putInt("bonusHearts", data.bonusHearts);
 tag.putBoolean("tutorialSeen", data.tutorialSeen);
-NbtIo.writeCompressed(tag, getSavePath(player));
-} catch (Exception ignored) {}
+tag.putBoolean("foodGuideReceived", data.foodGuideReceived);
+try {
+    NbtIo.writeCompressed(tag, temporaryPath);
+    try {
+        Files.move(temporaryPath, path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+    } catch (AtomicMoveNotSupportedException exception) {
+        Files.move(temporaryPath, path, StandardCopyOption.REPLACE_EXISTING);
+    }
+} finally {
+    Files.deleteIfExists(temporaryPath);
+}
+} catch (Exception exception) {
+LOGGER.error("Could not save Omnitrix data for player {}", player.getUUID(), exception);
+}
 }
 private PlayerOmniData loadPlayerData(ServerPlayer player) {
 PlayerOmniData data = new PlayerOmniData();
@@ -343,7 +416,17 @@ data.currentAlien = tag.getIntOr("currentAlien", -1);
 data.unlockedMask = tag.getLongOr("unlockedMask", 3L);
 data.bonusHearts = tag.getIntOr("bonusHearts", 0);
 data.tutorialSeen = tag.getBooleanOr("tutorialSeen", false);
-} catch (Exception ignored) {}
+data.foodGuideReceived = tag.getBooleanOr("foodGuideReceived", false);
+} catch (Exception exception) {
+LOGGER.error("Could not load Omnitrix data for player {}", player.getUUID(), exception);
+}
+}
+long validAlienMask = (1L << AlienData.ALIENS.length) - 1L;
+data.unlockedMask &= validAlienMask;
+data.bonusHearts = Math.max(0, Math.min(data.bonusHearts, 512));
+if (data.currentAlien < 0 || data.currentAlien >= AlienData.ALIENS.length
+        || ((data.unlockedMask >>> data.currentAlien) & 1L) == 0) {
+    data.currentAlien = -1;
 }
 return data;
 }

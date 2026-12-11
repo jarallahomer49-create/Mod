@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:tomato_juice",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "omnitrix:tomato_juice",
+    "components": {
+      "minecraft:dyed_color": 15158332,
+      "minecraft:custom_name": {
+        "text": "Red Tomato Juice"
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:rice",
+    "minecraft:kelp",
+    "minecraft:salmon"
+  ],
+  "result": {
+    "id": "omnitrix:sushi",
+    "count": 1
+  }
+}

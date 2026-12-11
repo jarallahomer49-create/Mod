@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:milk_bucket",
+    "minecraft:snowball",
+    "minecraft:sweet_berries"
+  ],
+  "result": {
+    "id": "omnitrix:ice_cream",
+    "count": 1
+  }
+}

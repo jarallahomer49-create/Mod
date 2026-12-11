@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cocoa_beans",
+    "minecraft:honey_bottle",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "omnitrix:qishr",
+    "count": 1
+  }
+}

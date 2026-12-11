@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:apple_juice",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "omnitrix:apple_juice",
+    "components": {
+      "minecraft:dyed_color": 15158332,
+      "minecraft:custom_name": {
+        "text": "Red Apple Juice"
+      }
+    }
+  }
+}

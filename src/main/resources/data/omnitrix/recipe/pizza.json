@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bread",
+    "omnitrix:tomato",
+    "minecraft:milk_bucket"
+  ],
+  "result": {
+    "id": "omnitrix:pizza",
+    "count": 1
+  }
+}

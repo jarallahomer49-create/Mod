@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:fried_chicken",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "omnitrix:fried_chicken",
+    "components": {
+      "minecraft:dyed_color": 4429286,
+      "minecraft:custom_name": {
+        "text": "Blue Fried Chicken"
+      }
+    }
+  }
+}

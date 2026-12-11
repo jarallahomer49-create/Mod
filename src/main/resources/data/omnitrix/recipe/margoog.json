@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:beef",
+    "minecraft:carrot"
+  ],
+  "result": {
+    "id": "omnitrix:margoog",
+    "count": 1
+  }
+}

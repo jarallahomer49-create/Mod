@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:tomato",
+    "omnitrix:sweet_pepper",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "omnitrix:gazpacho",
+    "count": 1
+  }
+}

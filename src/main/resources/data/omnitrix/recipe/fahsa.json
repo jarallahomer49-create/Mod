@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:beef",
+    "minecraft:carrot",
+    "omnitrix:sweet_pepper",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "omnitrix:fahsa",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:salmon",
+    "minecraft:carrot"
+  ],
+  "result": {
+    "id": "omnitrix:grilled_salmon",
+    "count": 1
+  }
+}

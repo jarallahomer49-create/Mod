@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "id": "omnitrix:luqaimat",
+    "count": 1
+  }
+}

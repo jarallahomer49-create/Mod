@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:milk_bucket",
+    "minecraft:sweet_berries"
+  ],
+  "result": {
+    "id": "omnitrix:oatmeal",
+    "count": 1
+  }
+}

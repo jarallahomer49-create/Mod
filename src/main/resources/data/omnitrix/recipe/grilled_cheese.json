@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bread",
+    "minecraft:milk_bucket"
+  ],
+  "result": {
+    "id": "omnitrix:grilled_cheese",
+    "count": 1
+  }
+}

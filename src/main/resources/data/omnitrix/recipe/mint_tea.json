@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:kelp",
+    "minecraft:sweet_berries",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "omnitrix:mint_tea",
+    "count": 1
+  }
+}

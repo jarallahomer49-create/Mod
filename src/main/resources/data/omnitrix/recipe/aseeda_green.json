@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:aseeda",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "id": "omnitrix:aseeda",
+    "components": {
+      "minecraft:dyed_color": 4569452,
+      "minecraft:custom_name": {
+        "text": "Green Aseeda"
+      }
+    }
+  }
+}

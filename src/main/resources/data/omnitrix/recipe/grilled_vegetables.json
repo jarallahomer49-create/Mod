@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:carrot",
+    "minecraft:potato",
+    "omnitrix:sweet_pepper"
+  ],
+  "result": {
+    "id": "omnitrix:grilled_vegetables",
+    "count": 1
+  }
+}

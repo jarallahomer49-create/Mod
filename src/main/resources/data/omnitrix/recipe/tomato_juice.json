@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:tomato",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "omnitrix:tomato_juice",
+    "count": 1
+  }
+}

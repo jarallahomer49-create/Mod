@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:lettuce",
+    "omnitrix:tomato",
+    "omnitrix:rice"
+  ],
+  "result": {
+    "id": "omnitrix:tabbouleh",
+    "count": 1
+  }
+}

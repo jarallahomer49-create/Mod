@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cod",
+    "minecraft:potato",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "id": "omnitrix:fish_and_chips",
+    "count": 1
+  }
+}

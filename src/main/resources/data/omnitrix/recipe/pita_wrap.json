@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "omnitrix:lettuce",
+    "omnitrix:tomato"
+  ],
+  "result": {
+    "id": "omnitrix:pita_wrap",
+    "count": 1
+  }
+}

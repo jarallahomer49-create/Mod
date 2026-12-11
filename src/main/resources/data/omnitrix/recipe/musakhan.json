@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:chicken",
+    "omnitrix:onion",
+    "minecraft:bread"
+  ],
+  "result": {
+    "id": "omnitrix:musakhan",
+    "count": 1
+  }
+}

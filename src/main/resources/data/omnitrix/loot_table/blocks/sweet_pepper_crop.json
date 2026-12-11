@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "omnitrix:sweet_pepper_crop",
+                "state": {
+                  "age": "7"
+                }
+              },
+              "name": "omnitrix:sweet_pepper"
+            },
+            {
+              "type": "minecraft:item",
+              "name": "omnitrix:sweet_pepper_seeds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "omnitrix:sweet_pepper_crop",
+        "state": {
+          "age": "7"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "omnitrix:sweet_pepper_seeds"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "omnitrix:blocks/sweet_pepper_crop"
+}

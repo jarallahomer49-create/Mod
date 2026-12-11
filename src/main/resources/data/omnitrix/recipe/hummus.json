@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:beetroot",
+    "minecraft:wheat",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "omnitrix:hummus",
+    "count": 1
+  }
+}

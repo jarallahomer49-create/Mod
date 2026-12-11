@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:honey_bottle",
+    "minecraft:sweet_berries"
+  ],
+  "result": {
+    "id": "omnitrix:maamoul",
+    "count": 1
+  }
+}

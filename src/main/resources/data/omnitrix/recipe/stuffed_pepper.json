@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:sweet_pepper",
+    "omnitrix:rice",
+    "minecraft:beef"
+  ],
+  "result": {
+    "id": "omnitrix:stuffed_pepper",
+    "count": 1
+  }
+}

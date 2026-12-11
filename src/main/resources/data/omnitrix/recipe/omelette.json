@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:egg",
+    "omnitrix:onion",
+    "minecraft:milk_bucket"
+  ],
+  "result": {
+    "id": "omnitrix:omelette",
+    "count": 1
+  }
+}

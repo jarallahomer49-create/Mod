@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:lettuce",
+    "omnitrix:tomato",
+    "minecraft:bread"
+  ],
+  "result": {
+    "id": "omnitrix:fattoush",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:chicken",
+    "omnitrix:rice",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "omnitrix:arsiya",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:coffee",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "omnitrix:coffee",
+    "components": {
+      "minecraft:dyed_color": 4429286,
+      "minecraft:custom_name": {
+        "text": "Blue Coffee"
+      }
+    }
+  }
+}

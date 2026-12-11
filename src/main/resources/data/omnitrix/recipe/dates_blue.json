@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:dates",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "omnitrix:dates",
+    "components": {
+      "minecraft:dyed_color": 4429286,
+      "minecraft:custom_name": {
+        "text": "Blue Dates"
+      }
+    }
+  }
+}

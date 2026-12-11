@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:pita_wrap",
+    "minecraft:yellow_dye"
+  ],
+  "result": {
+    "id": "omnitrix:pita_wrap",
+    "components": {
+      "minecraft:dyed_color": 16106818,
+      "minecraft:custom_name": {
+        "text": "Yellow Pita Wrap"
+      }
+    }
+  }
+}
