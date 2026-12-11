@@ -2,6 +2,8 @@
 
 A Fabric mod for Minecraft 26.3 featuring forty original creature forms. Collect the required items to unlock forms, transform, and use creature abilities. Player unlocks and tutorial progress are saved per world.
 
+The food collection adds burgers, shawarma, pizza, and Saudi and Yemeni dishes including kabsa, mandi, madfoon, saleeg, jareesh, fahsa, mugalgal, areeka, aseeda, and bint al-sahn. Crafting recipes make each dish ready to eat without furnace cooking. Wholesome meals and treat foods have different nutrition values; perishable meals spoil after two in-game days in a player's inventory, and eating spoiled food causes hunger and nausea.
+
 ## Requirements
 
 - Minecraft 26.3

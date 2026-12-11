@@ -101,6 +101,8 @@ public class OmnitrixMod implements ModInitializer {
         ALIEN_SHIELD = Registry.register(BuiltInRegistries.ITEM, shieldKey,
             new ShieldItem(new Item.Properties().durability(2500).setId(shieldKey)));
 
+        FoodRegistry.registerAll();
+
         PayloadTypeRegistry.clientboundPlay().register(SyncPayload.TYPE, SyncPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(ActionPayload.TYPE, ActionPayload.CODEC);
 
@@ -164,6 +166,7 @@ public class OmnitrixMod implements ModInitializer {
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                FoodRegistry.tickPlayer(player);
                 PlayerOmniData data = PLAYER_DATA.get(player.getUUID());
                 if (data != null && data.currentAlien >= 0) {
                     tickPassives(player, AlienData.ALIENS[data.currentAlien]);

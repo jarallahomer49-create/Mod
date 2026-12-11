@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:milk_bucket",
+    "minecraft:wheat",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "omnitrix:saleeg",
+    "count": 1
+  }
+}
