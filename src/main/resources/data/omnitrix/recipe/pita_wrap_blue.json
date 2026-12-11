@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:pita_wrap",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "omnitrix:pita_wrap",
+    "components": {
+      "minecraft:dyed_color": 4429286,
+      "minecraft:custom_name": {
+        "text": "Blue Pita Wrap"
+      }
+    }
+  }
+}

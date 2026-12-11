@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:apple_pie",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "id": "omnitrix:apple_pie",
+    "components": {
+      "minecraft:dyed_color": 4569452,
+      "minecraft:custom_name": {
+        "text": "Green Apple Pie"
+      }
+    }
+  }
+}

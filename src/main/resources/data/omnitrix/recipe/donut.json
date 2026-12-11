@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:honey_bottle",
+    "minecraft:egg"
+  ],
+  "result": {
+    "id": "omnitrix:donut",
+    "count": 1
+  }
+}

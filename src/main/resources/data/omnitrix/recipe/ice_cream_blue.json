@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:ice_cream",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "omnitrix:ice_cream",
+    "components": {
+      "minecraft:dyed_color": 4429286,
+      "minecraft:custom_name": {
+        "text": "Blue Ice Cream"
+      }
+    }
+  }
+}

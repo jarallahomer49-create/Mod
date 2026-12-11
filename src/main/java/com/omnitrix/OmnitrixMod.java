@@ -66,6 +66,7 @@ public class OmnitrixMod implements ModInitializer {
         public long unlockedMask = 3L;
         public int bonusHearts = 0;
         public boolean tutorialSeen = false;
+        public boolean foodGuideReceived = false;
     }
 
     public record SyncPayload(int entityId, int currentAlien, long unlockedMask, int bonusHearts, boolean tutorialSeen) implements CustomPacketPayload {
@@ -110,6 +111,12 @@ public class OmnitrixMod implements ModInitializer {
             ServerPlayer player = handler.getPlayer();
             PlayerOmniData data = loadPlayerData(player);
             PLAYER_DATA.put(player.getUUID(), data);
+            if (!data.foodGuideReceived) {
+                ItemStack guide = FoodRegistry.createStarterGuide();
+                if (!player.getInventory().add(guide)) player.drop(guide, false, Prediction.SERVER_ONLY);
+                data.foodGuideReceived = true;
+                savePlayerData(player, data);
+            }
             applyAlienState(player, data, false);
             for (ServerPlayer onlinePlayer : server.getPlayerList().getPlayers()) {
                 if (onlinePlayer == player) continue;
@@ -384,6 +391,7 @@ tag.putInt("currentAlien", data.currentAlien);
 tag.putLong("unlockedMask", data.unlockedMask);
 tag.putInt("bonusHearts", data.bonusHearts);
 tag.putBoolean("tutorialSeen", data.tutorialSeen);
+tag.putBoolean("foodGuideReceived", data.foodGuideReceived);
 try {
     NbtIo.writeCompressed(tag, temporaryPath);
     try {
@@ -408,6 +416,7 @@ data.currentAlien = tag.getIntOr("currentAlien", -1);
 data.unlockedMask = tag.getLongOr("unlockedMask", 3L);
 data.bonusHearts = tag.getIntOr("bonusHearts", 0);
 data.tutorialSeen = tag.getBooleanOr("tutorialSeen", false);
+data.foodGuideReceived = tag.getBooleanOr("foodGuideReceived", false);
 } catch (Exception exception) {
 LOGGER.error("Could not load Omnitrix data for player {}", player.getUUID(), exception);
 }

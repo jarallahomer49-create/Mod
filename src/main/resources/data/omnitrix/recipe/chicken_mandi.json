@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:chicken",
+    "minecraft:carrot",
+    "omnitrix:rice",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "omnitrix:chicken_mandi",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cocoa_beans",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "id": "omnitrix:chocolate_bar",
+    "count": 1
+  }
+}

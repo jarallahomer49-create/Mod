@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:egg",
+    "minecraft:carrot"
+  ],
+  "result": {
+    "id": "omnitrix:noodles",
+    "count": 1
+  }
+}

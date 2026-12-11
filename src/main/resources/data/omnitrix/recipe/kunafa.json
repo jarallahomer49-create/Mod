@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:honey_bottle",
+    "minecraft:milk_bucket"
+  ],
+  "result": {
+    "id": "omnitrix:kunafa",
+    "count": 1
+  }
+}

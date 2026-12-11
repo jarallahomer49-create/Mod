@@ -3,7 +3,7 @@
   "ingredients": [
     "minecraft:beef",
     "minecraft:porkchop",
-    "minecraft:carrot"
+    "omnitrix:onion"
   ],
   "result": {
     "id": "omnitrix:mugalgal",

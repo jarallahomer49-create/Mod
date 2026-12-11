@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "minecraft:carrot",
-    "minecraft:beetroot",
-    "minecraft:kelp"
+    "omnitrix:lettuce",
+    "omnitrix:tomato",
+    "minecraft:carrot"
   ],
   "result": {
     "id": "omnitrix:salad",

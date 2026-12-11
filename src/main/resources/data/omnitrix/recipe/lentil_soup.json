@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:bowl",
+    "minecraft:carrot"
+  ],
+  "result": {
+    "id": "omnitrix:lentil_soup",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:mutton",
+    "minecraft:carrot",
+    "omnitrix:sweet_pepper"
+  ],
+  "result": {
+    "id": "omnitrix:haneeth",
+    "count": 1
+  }
+}

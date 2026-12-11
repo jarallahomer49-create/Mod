@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:chicken_kabsa",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "omnitrix:chicken_kabsa",
+    "components": {
+      "minecraft:dyed_color": 4429286,
+      "minecraft:custom_name": {
+        "text": "Blue Chicken Kabsa"
+      }
+    }
+  }
+}

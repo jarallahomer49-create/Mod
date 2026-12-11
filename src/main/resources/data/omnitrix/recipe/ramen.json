@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bowl",
+    "minecraft:wheat",
+    "minecraft:chicken",
+    "minecraft:egg"
+  ],
+  "result": {
+    "id": "omnitrix:ramen",
+    "count": 1
+  }
+}

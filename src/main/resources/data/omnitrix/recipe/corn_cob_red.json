@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:corn_cob",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "omnitrix:corn_cob",
+    "components": {
+      "minecraft:dyed_color": 15158332,
+      "minecraft:custom_name": {
+        "text": "Red Corn Cob"
+      }
+    }
+  }
+}

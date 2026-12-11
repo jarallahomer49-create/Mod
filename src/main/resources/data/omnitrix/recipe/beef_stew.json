@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:beef",
+    "minecraft:carrot",
+    "minecraft:potato",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "omnitrix:beef_stew",
+    "count": 1
+  }
+}

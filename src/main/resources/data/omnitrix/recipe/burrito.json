@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bread",
+    "minecraft:beef",
+    "omnitrix:rice"
+  ],
+  "result": {
+    "id": "omnitrix:burrito",
+    "count": 1
+  }
+}

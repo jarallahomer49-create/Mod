@@ -3,7 +3,7 @@
   "ingredients": [
     "minecraft:bread",
     "minecraft:beef",
-    "minecraft:beetroot"
+    "omnitrix:tomato"
   ],
   "result": {
     "id": "omnitrix:burger",

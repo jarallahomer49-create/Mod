@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:cocoa_beans",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "id": "omnitrix:cookies",
+    "count": 1
+  }
+}

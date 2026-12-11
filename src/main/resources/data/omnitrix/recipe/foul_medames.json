@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:beetroot",
+    "minecraft:bowl",
+    "omnitrix:onion"
+  ],
+  "result": {
+    "id": "omnitrix:foul_medames",
+    "count": 1
+  }
+}

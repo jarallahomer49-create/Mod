@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bread",
+    "minecraft:mutton",
+    "omnitrix:lettuce"
+  ],
+  "result": {
+    "id": "omnitrix:kebab_wrap",
+    "count": 1
+  }
+}

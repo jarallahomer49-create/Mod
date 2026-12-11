@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:fruit_smoothie",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "id": "omnitrix:fruit_smoothie",
+    "components": {
+      "minecraft:dyed_color": 4569452,
+      "minecraft:custom_name": {
+        "text": "Green Fruit Smoothie"
+      }
+    }
+  }
+}

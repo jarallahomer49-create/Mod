@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:orange_juice",
+    "minecraft:yellow_dye"
+  ],
+  "result": {
+    "id": "omnitrix:orange_juice",
+    "components": {
+      "minecraft:dyed_color": 16106818,
+      "minecraft:custom_name": {
+        "text": "Yellow Orange Juice"
+      }
+    }
+  }
+}

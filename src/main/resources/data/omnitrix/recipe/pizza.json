@@ -2,9 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "minecraft:bread",
-    "minecraft:red_dye",
-    "minecraft:milk_bucket",
-    "minecraft:beef"
+    "omnitrix:tomato",
+    "minecraft:milk_bucket"
   ],
   "result": {
     "id": "omnitrix:pizza",

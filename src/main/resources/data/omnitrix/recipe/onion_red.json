@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:onion",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "omnitrix:onion",
+    "components": {
+      "minecraft:dyed_color": 15158332,
+      "minecraft:custom_name": {
+        "text": "Red Onion"
+      }
+    }
+  }
+}

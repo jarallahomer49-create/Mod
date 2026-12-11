@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:foul_medames",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "id": "omnitrix:foul_medames",
+    "components": {
+      "minecraft:dyed_color": 4569452,
+      "minecraft:custom_name": {
+        "text": "Green Foul Medames"
+      }
+    }
+  }
+}

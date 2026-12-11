@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:beef",
+    "omnitrix:sweet_pepper",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "omnitrix:saltah",
+    "count": 1
+  }
+}

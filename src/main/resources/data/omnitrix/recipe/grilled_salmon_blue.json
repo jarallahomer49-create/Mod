@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:grilled_salmon",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "omnitrix:grilled_salmon",
+    "components": {
+      "minecraft:dyed_color": 4429286,
+      "minecraft:custom_name": {
+        "text": "Blue Grilled Salmon"
+      }
+    }
+  }
+}

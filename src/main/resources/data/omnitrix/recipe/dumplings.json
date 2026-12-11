@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:porkchop",
+    "omnitrix:onion"
+  ],
+  "result": {
+    "id": "omnitrix:dumplings",
+    "count": 1
+  }
+}

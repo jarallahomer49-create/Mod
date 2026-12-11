@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:tabbouleh",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "id": "omnitrix:tabbouleh",
+    "components": {
+      "minecraft:dyed_color": 4569452,
+      "minecraft:custom_name": {
+        "text": "Green Tabbouleh"
+      }
+    }
+  }
+}

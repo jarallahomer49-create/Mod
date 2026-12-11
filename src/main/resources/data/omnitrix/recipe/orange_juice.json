@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:golden_carrot",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "omnitrix:orange_juice",
+    "count": 1
+  }
+}

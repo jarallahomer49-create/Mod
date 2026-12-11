@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:corn",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "omnitrix:corn_cob",
+    "count": 1
+  }
+}

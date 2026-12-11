@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:egg",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "id": "omnitrix:waffles",
+    "count": 1
+  }
+}

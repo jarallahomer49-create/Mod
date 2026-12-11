@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:saltah",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "omnitrix:saltah",
+    "components": {
+      "minecraft:dyed_color": 15158332,
+      "minecraft:custom_name": {
+        "text": "Red Saltah"
+      }
+    }
+  }
+}

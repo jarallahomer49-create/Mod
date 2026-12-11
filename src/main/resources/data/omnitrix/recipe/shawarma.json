@@ -3,7 +3,7 @@
   "ingredients": [
     "minecraft:mutton",
     "minecraft:bread",
-    "minecraft:carrot"
+    "omnitrix:lettuce"
   ],
   "result": {
     "id": "omnitrix:shawarma",

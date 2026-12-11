@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:oatmeal",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "omnitrix:oatmeal",
+    "components": {
+      "minecraft:dyed_color": 4429286,
+      "minecraft:custom_name": {
+        "text": "Blue Oatmeal"
+      }
+    }
+  }
+}

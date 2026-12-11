@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:lemonade",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "omnitrix:lemonade",
+    "components": {
+      "minecraft:dyed_color": 4429286,
+      "minecraft:custom_name": {
+        "text": "Blue Lemonade"
+      }
+    }
+  }
+}

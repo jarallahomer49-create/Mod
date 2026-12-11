@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:baked_beans",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "omnitrix:baked_beans",
+    "components": {
+      "minecraft:dyed_color": 4429286,
+      "minecraft:custom_name": {
+        "text": "Blue Baked Beans"
+      }
+    }
+  }
+}

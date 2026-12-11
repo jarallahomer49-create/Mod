@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "omnitrix:stuffed_pepper",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "id": "omnitrix:stuffed_pepper",
+    "components": {
+      "minecraft:dyed_color": 4569452,
+      "minecraft:custom_name": {
+        "text": "Green Stuffed Pepper"
+      }
+    }
+  }
+}
